@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy: MyDeck</title>
+<meta name="description" content="MyDeck does not collect your data. It stays on your iPhone and your Mac.">
+<link rel="canonical" href="https://tuandiep98.github.io/MyDeckDocs/en/privacy/">
+<link rel="alternate" hreflang="vi" href="https://tuandiep98.github.io/MyDeckDocs/privacy/">
+<link rel="alternate" hreflang="en" href="https://tuandiep98.github.io/MyDeckDocs/en/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://tuandiep98.github.io/MyDeckDocs/en/privacy/">
+<meta property="og:title" content="Privacy Policy: MyDeck">
+<meta property="og:description" content="MyDeck does not collect your data. It stays on your iPhone and your Mac.">
+<meta property="og:image" content="https://tuandiep98.github.io/MyDeckDocs/assets/icon-192.png">
+<meta name="theme-color" content="#0b0d12">
+<link rel="icon" href="../../assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../../en/"><img src="../../assets/icon-192.png" alt="" width="34" height="34">MyDeck</a>
+  <nav class="nav" aria-label="Pages"><a href="../../en/support/">Support</a> <a href="../../en/privacy/" aria-current="page">Privacy</a><a class="lang" href="../../privacy/" hreflang="vi" lang="vi">Tiếng Việt</a></nav>
+</div></header>
+<main id="main"><p class="eyebrow">Privacy</p><h1>Privacy Policy</h1><p class="meta">Effective 25 December 2026</p><p class="lead">I don't collect any data from the MyDeck apps. There is no account, no MyDeck server, no advertising, no tracking and no analytics.</p><nav class="toc" aria-label="On this page"><p>On this page</p><ol><li><a href="#scope">What this covers</a></li><li><a href="#link">Between your iPhone and your Mac</a></li><li><a href="#iphone">What the iPhone app stores</a></li><li><a href="#mac">What the Mac app stores</a></li><li><a href="#internet">When the Mac app uses the internet</a></li><li><a href="#permissions">Permissions</a></li><li><a href="#others">Apple, email and this website</a></li><li><a href="#delete">Deleting your data</a></li><li><a href="#changes">Changes and contact</a></li></ol></nav><section id="scope"><h2>What this covers</h2>
+<p>This policy covers MyDeck on iPhone, MyDeck Companion on Mac, and this website. Developer: Tuấn Điệp, <a href="mailto:tuandiep98usa@gmail.com">tuandiep98usa@gmail.com</a>.</p></section><section id="link"><h2>Between your iPhone and your Mac</h2>
+<p>The two devices talk directly on your own network, through an encrypted connection (TLS 1.3). When you pair, the iPhone remembers the Mac's key and refuses any device with a different one.</p>
+<p><strong>The iPhone sends the Mac:</strong> a device identifier, the iPhone's name, its screen size and language, a public key the Mac uses to check unlock requests, and what you tap or edit on the deck.</p>
+<p><strong>The Mac sends the iPhone</strong> what the deck has to show, depending on the tiles you use: the app in front, the song or video playing, project names and folders, text you recently copied, upcoming calendar events, system usage, accessory batteries, and AI agent usage. The iPhone only displays this and does not store it.</p></section><section id="iphone"><h2>What the iPhone app stores</h2>
+<ul>
+<li>The pairing token and the Mac's key, in this iPhone's Keychain.</li>
+<li>The key that confirms unlocking your Mac. The Secure Enclave holds it, it works only after Face ID, and it never leaves the iPhone.</li>
+<li>The device identifier, the Mac you chose, and the battery saving setting.</li>
+</ul>
+<p>The camera is used only to read the QR code; images are not saved or sent. iOS handles Face ID, and MyDeck only learns whether it succeeded.</p></section><section id="mac"><h2>What the Mac app stores</h2>
+<p>Data is kept in the <code>~/.deck</code> folder, the Keychain and the app's settings on your Mac:</p>
+<ul>
+<li><strong>Your deck</strong> and the list of paired iPhones.</li>
+<li><strong>Copy history:</strong> up to the last 200 pieces of text, recorded while MyDeck is running and kept as an ordinary file on your Mac. MyDeck skips anything a password manager marks as confidential. If an app doesn't mark it, a password copied from there can still be saved.</li>
+<li><strong>Your Mac login password,</strong> only if you turn on unlocking. It is kept in the Keychain, used only to type it on the lock screen, and never sent to the iPhone.</li>
+<li><strong>The unlock log:</strong> the last 30 attempts, with the time, the iPhone's name and the result.</li>
+<li><strong>AI agent usage:</strong> if you use Claude Code or Codex, MyDeck reads their session files and account details on your Mac to show usage and tell accounts apart. This does not leave your two devices.</li>
+</ul>
+<p>The first time it opens, MyDeck looks for Git projects in common code folders to build your first deck.</p></section><section id="internet"><h2>When the Mac app uses the internet</h2>
+<p>The iPhone app does not connect to the internet. The Mac app connects only in the cases below, and sends nothing to me:</p>
+<ul>
+<li><strong>Website icons:</strong> when a browser is playing music or video, MyDeck reads the titles and addresses of its tabs on your Mac to find the site that is playing, then downloads the icon from that site. As with any visit, the site sees your IP address. MyDeck does not send it the tab's full address or your list of tabs.</li>
+<li><strong>Git:</strong> when you tap pull, push or fetch, your Mac connects to that project's Git server.</li>
+<li><strong>Tiles you add:</strong> web addresses, commands, shortcuts from the Shortcuts app and plugins connect to wherever you chose.</li>
+</ul>
+<p>Those services handle data under their own policies.</p></section><section id="permissions"><h2>Permissions</h2>
+<p>You can refuse any of these or turn it off in Settings; the rest of the app keeps working.</p>
+<div class="table-wrap"><table>
+<thead><tr><th>Device</th><th>Permission</th><th>Used to</th></tr></thead>
+<tbody>
+<tr><td>Both</td><td>Local network</td><td>Find and connect your iPhone and Mac. Without it, the Mac can't be controlled.</td></tr>
+<tr><td>iPhone</td><td>Camera</td><td>Scan the QR code when pairing</td></tr>
+<tr><td>iPhone</td><td>Face ID</td><td>Confirm it is you before unlocking the Mac</td></tr>
+<tr><td>Mac</td><td>Accessibility</td><td>Send keyboard shortcuts, arrange windows, type your password on the lock screen, and read window titles to change profiles automatically</td></tr>
+<tr><td>Mac</td><td>Automation</td><td>Control Terminal and music apps, and find the tab that is playing in a browser</td></tr>
+<tr><td>Mac</td><td>Calendar</td><td>Show upcoming events</td></tr>
+<tr><td>Mac</td><td>Bluetooth</td><td>Read the battery of AirPods, keyboards and mice</td></tr>
+<tr><td>Mac</td><td>System audio recording</td><td>Measure how loud the sound is to draw the moving bars. No audio is recorded.</td></tr>
+<tr><td>Mac</td><td>Notifications</td><td>Tell you when an iPhone has unlocked the Mac</td></tr>
+</tbody></table></div></section><section id="others"><h2>Apple, email and this website</h2>
+<p>Apple handles App Store downloads under its own policy. If you allow sharing analytics with developers in your device's Settings, Apple may send me crash reports and usage figures that don't identify you.</p>
+<p>If you email me, I use your address and message only to answer you and fix problems. You can ask me to delete them at any time.</p>
+<p>This website uses no cookies and no analytics. GitHub Pages hosts it and may log visitors' IP addresses under GitHub's policy.</p></section><section id="delete"><h2>Deleting your data</h2>
+<ul>
+<li><strong>A paired iPhone:</strong> on the Mac, open <strong>Settings › Devices</strong> and click <strong>Remove</strong>.</li>
+<li><strong>Your password and the unlock log:</strong> on the Mac, open <strong>Settings › Unlock</strong> and click <strong>Delete</strong> in each section.</li>
+<li><strong>Copy history:</strong> quit MyDeck, then delete the file <code>~/.deck/clipboard.json</code>.</li>
+<li><strong>Everything on the Mac:</strong> follow “Remove MyDeck from my Mac” on the Support page.</li>
+<li><strong>On the iPhone:</strong> delete the app. iOS may keep the pairing token in the Keychain; removing that iPhone on the Mac makes the token useless.</li>
+</ul>
+<p>I hold no data from the apps, so there is nothing to delete on my side.</p></section><section id="changes"><h2>Changes and contact</h2>
+<p>If the apps change how they use data, this page is updated with a new effective date. Privacy questions: <a href="mailto:tuandiep98usa@gmail.com">tuandiep98usa@gmail.com</a>.</p></section></main>
+<footer><div class="foot">
+  <div><strong>MyDeck</strong><small>Your second keyboard.</small><small>© 2026 Tuấn Điệp</small></div>
+  <nav aria-label="Links"><a href="../../en/support/">Support</a> <a href="../../en/privacy/">Privacy</a> <a href="mailto:tuandiep98usa@gmail.com">tuandiep98usa@gmail.com</a></nav>
+</div></footer>
+</body>
+</html>
