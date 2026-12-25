@@ -238,7 +238,7 @@ PRIVACY = {
 </ul>
 <p>Lần đầu mở, MyDeck tìm các project Git trong những thư mục code thường gặp để tạo deck ban đầu.</p>"""),
             ("internet", "Khi nào app Mac dùng Internet", """
-<p>App iPhone không kết nối Internet. App Mac chỉ kết nối trong các trường hợp sau, và không gửi gì cho tôi:</p>
+<p>App iPhone không kết nối Internet. Nếu bạn quét mã QR bằng app Camera, trình duyệt mở một trang của trang web này để đưa bạn vào app; mã ghép nối nằm ở phần địa chỉ mà trình duyệt không gửi đi. App Mac chỉ kết nối trong các trường hợp sau, và không gửi gì cho tôi:</p>
 <ul>
 <li><strong>Biểu tượng trang web:</strong> khi trình duyệt đang phát nhạc hoặc video, MyDeck đọc tiêu đề và địa chỉ các tab ngay trên Mac để tìm trang đang phát, rồi tải biểu tượng từ chính trang đó. Như mọi lượt truy cập, trang đó thấy địa chỉ IP của bạn. MyDeck không gửi cho trang đó địa chỉ đầy đủ của tab hay danh sách tab.</li>
 <li><strong>Git:</strong> khi bạn chạm nút pull, push hoặc fetch, Mac kết nối tới máy chủ Git của project đó.</li>
@@ -309,7 +309,7 @@ PRIVACY = {
 </ul>
 <p>The first time it opens, MyDeck looks for Git projects in common code folders to build your first deck.</p>"""),
             ("internet", "When the Mac app uses the internet", """
-<p>The iPhone app does not connect to the internet. The Mac app connects only in the cases below, and sends nothing to me:</p>
+<p>The iPhone app does not connect to the internet. If you scan the QR code with the Camera app, your browser opens a page of this website that takes you to the app; the pairing code is in the part of the address a browser does not send. The Mac app connects only in the cases below, and sends nothing to me:</p>
 <ul>
 <li><strong>Website icons:</strong> when a browser is playing music or video, MyDeck reads the titles and addresses of its tabs on your Mac to find the site that is playing, then downloads the icon from that site. As with any visit, the site sees your IP address. MyDeck does not send it the tab's full address or your list of tabs.</li>
 <li><strong>Git:</strong> when you tap pull, push or fetch, your Mac connects to that project's Git server.</li>
@@ -378,4 +378,62 @@ NOT_FOUND = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <main id="main"><p class="eyebrow">404</p><h1>Page not found</h1>
 <p class="lead">This page does not exist. <span lang="vi">Trang bạn tìm không tồn tại.</span></p>
 <p><a class="button" href="/MyDeckDocs/en/">Home</a> <a class="button quiet" href="/MyDeckDocs/" lang="vi">Trang chủ</a></p></main></body></html>
+"""
+
+# What the QR code on the Mac opens in a camera (DeckKit's PairingLink.page). One page for both languages:
+# the code cannot know which one its reader wants. The link is all in the fragment, which never leaves the phone.
+PAIR = """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>MyDeck</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/home.css">
+<style>
+.join { min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 32px 24px; gap: 14px; }
+.join img { border-radius: 24px; }
+.join h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 12px 0 0; }
+.join p { color: var(--ink-2); max-width: 34ch; margin: 0; overflow-wrap: anywhere; }
+.join .button { margin: 14px 0; }
+.join small { color: var(--ink-2); font-size: 15px; max-width: 36ch; }
+[hidden] { display: none !important; }
+</style>
+</head>
+<body class="dark">
+<main class="join" id="main">
+<img src="../assets/icon-192.png" alt="" width="104" height="104">
+<h1 id="title">MyDeck</h1>
+<p id="text">Open MyDeck on your iPhone and tap Scan Code on Mac.</p>
+<a class="button big" id="open" hidden></a>
+<small id="note"></small>
+<small><a id="home" href="../en/">MyDeck</a></small>
+</main>
+<script>
+(() => {
+  const vi = (navigator.language || '').toLowerCase().startsWith('vi'), link = new URLSearchParams(location.hash.slice(1).replaceAll('+', '%2B'));
+  const mac = link.get('n'), whole = link.get('v') === '1' && mac && link.get('k') && link.get('c');
+  const say = (id, text) => { document.getElementById(id).textContent = text; };
+  document.documentElement.lang = vi ? 'vi' : 'en';
+  if (vi) document.getElementById('home').href = '../';
+  say('home', vi ? 'MyDeck là gì?' : 'What is MyDeck?');
+  if (!whole) {
+    say('title', vi ? 'Kết nối với Mac' : 'Connect to your Mac');
+    say('text', vi ? 'Mở MyDeck trên Mac để hiện mã QR, rồi quét mã bằng iPhone.' : 'Open MyDeck on your Mac to show the QR code, then scan it with your iPhone.');
+    return;
+  }
+  say('title', vi ? 'Kết nối iPhone với Mac' : 'Connect iPhone to Mac');
+  say('text', mac);
+  const open = document.getElementById('open');
+  open.href = 'mydeck://pair?' + location.hash.slice(1);
+  open.textContent = vi ? 'Mở MyDeck' : 'Open MyDeck';
+  open.hidden = false;
+  say('note', vi ? 'Chưa cài MyDeck trên iPhone này? App sắp có trên App Store. Cài xong, quét lại mã trên Mac.' : 'MyDeck not on this iPhone yet? It is coming to the App Store. Once installed, scan the code on your Mac again.');
+})();
+</script>
+</body>
+</html>
 """

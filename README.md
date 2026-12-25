@@ -9,6 +9,9 @@ Public pages for the MyDeck apps (iPhone and Mac), for GitHub Pages:
 | Support | `/support/` | `/en/support/` |
 | Privacy Policy | `/privacy/` | `/en/privacy/` |
 
+`/pair/` is where the QR code in the Mac app leads when a camera reads it (`PAIR` in `content.py`). Apps in
+use point to it: do not move it.
+
 Both apps share these pages; `#iphone` and `#mac` jump to one app's part.
 
 The Mac app is a [release](https://github.com/Tuandiep98/MyDeckDocs/releases) of this repo. The pages link to the
