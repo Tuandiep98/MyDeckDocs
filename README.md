@@ -11,8 +11,9 @@ Public pages for the MyDeck apps (iPhone and Mac), for GitHub Pages:
 
 Both apps share these pages; `#iphone` and `#mac` jump to one app's part.
 
-Plain static HTML, no build step on the server. Edit `content.py` (the words)
-or `build.py` (the layout), run `python3 build.py`, and commit the generated
-files with it. `assets/site.css` is the one stylesheet; fonts are Be Vietnam
+Plain static HTML, no build step on the server. Edit `home.py` (the home
+page), `content.py` (support and privacy) or `build.py` (the shared layout), run `python3 build.py`, and commit the generated
+files with it. `assets/site.css` styles every page, `assets/home.css` the
+home page; `assets/vi` and `assets/en` hold its film and pictures; fonts are Be Vietnam
 Pro (SIL OFL, `assets/fonts/OFL.txt`), self-hosted so the pages make no
 third-party requests.

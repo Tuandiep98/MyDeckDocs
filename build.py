@@ -4,7 +4,7 @@
     python3 build.py
 
 Every page exists in Vietnamese (site root) and English (/en/). The words live
-in content.py; this file only lays them out. Links are relative, so the site
+in content.py and home.py; this file only lays them out. Links are relative, so the site
 works at https://<user>.github.io/MyDeckDocs/ and on a custom domain alike.
 """
 
@@ -40,6 +40,7 @@ def layout(page: str, lang: str) -> str:
             for p in PAGES[1:]
         )
 
+    css = f'\n<link rel="stylesheet" href="{up("assets/" + data["css"])}">' if "css" in data else ""
     alternates = "\n".join(
         f'<link rel="alternate" hreflang="{code}" href="{SITE}{path_of(page, l)}">'
         for code, l in (("vi", "vi"), ("en", "en"), ("x-default", "en"))
@@ -55,13 +56,13 @@ def layout(page: str, lang: str) -> str:
 {alternates}
 <meta property="og:title" content="{data['title']}">
 <meta property="og:description" content="{data['description']}">
-<meta property="og:image" content="{SITE}assets/icon-192.png">
+<meta property="og:image" content="{SITE}{data.get('image', 'assets/icon-192.png')}">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="{up('assets/favicon.png')}" type="image/png">
 <link rel="apple-touch-icon" href="{up('assets/apple-touch-icon.png')}">
-<link rel="stylesheet" href="{up('assets/site.css')}">
+<link rel="stylesheet" href="{up('assets/site.css')}">{css}
 </head>
-<body>
+<body{f' class="{data["class"]}"' if 'class' in data else ''}>
 <a class="skip" href="#main">{t['skip']}</a>
 <header class="top"><div class="top-in">
   <a class="brand" href="{up(path_of('home', lang))}"><img src="{up('assets/icon-192.png')}" alt="" width="34" height="34">MyDeck</a>

@@ -2,8 +2,10 @@
 
 Facts here follow the apps' code (MyDeck repo): what is stored, where it goes,
 what each permission is for, what the buttons are called. Change them together
-with the apps.
+with the apps. The home page is in home.py.
 """
+
+import home
 
 EMAIL = "tuandiep98usa@gmail.com"
 OPERATOR = "Tuấn Điệp"
@@ -27,53 +29,6 @@ UI = {
         "nav": {"home": "Home", "support": "Support", "privacy": "Privacy"},
     },
 }
-
-
-# --- Home -------------------------------------------------------------------
-
-HOME = {
-    "vi": {
-        "title": "MyDeck: Biến iPhone thành bàn điều khiển cho Mac",
-        "description": "MyDeck biến iPhone thành bàn điều khiển cho Mac: project, cửa sổ, nhạc phim và phím tắt trong một chạm.",
-        "h1": "Bàn phím thứ hai của bạn",
-        "lead": "MyDeck biến iPhone thành bàn điều khiển cho Mac. Đặt iPhone cạnh bàn phím: project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.",
-        "alt": "iPhone chạy MyDeck đặt trước một chiếc MacBook, hiện các project, nút phím tắt và mức dùng máy.",
-        "cards": [
-            ("MyDeck trên iPhone", "<p>Deck để bạn chạm. Có thể thử deck mẫu mà không cần Mac.</p><p>Cần iOS 26 trở lên.</p>"),
-            ("MyDeck Companion trên Mac", "<p>Nằm trên thanh menu, nhận thao tác từ iPhone và thực hiện trên Mac.</p><p>Cần macOS 26 trở lên.</p>"),
-            ("Kết nối", "<p>Mở MyDeck trên Mac, quét mã QR bằng iPhone là xong. Hai máy nói chuyện trực tiếp qua Wi-Fi của bạn, trên kết nối mã hoá.</p>"),
-        ],
-    },
-    "en": {
-        "title": "MyDeck: Turn your iPhone into a control deck for your Mac",
-        "description": "MyDeck turns your iPhone into a control deck for your Mac: projects, windows, media and shortcuts, one tap away.",
-        "h1": "Your second keyboard",
-        "lead": "MyDeck turns your iPhone into a control deck for your Mac. Put it next to your keyboard: projects, windows, media and shortcuts are one tap away.",
-        "alt": "An iPhone running MyDeck in front of a MacBook, showing projects, shortcut buttons and system usage.",
-        "cards": [
-            ("MyDeck on iPhone", "<p>The deck you tap. You can try the sample deck without a Mac.</p><p>Requires iOS 26 or later.</p>"),
-            ("MyDeck Companion on Mac", "<p>Lives in the menu bar, and does on the Mac what you tap on the iPhone.</p><p>Requires macOS 26 or later.</p>"),
-            ("Connecting", "<p>Open MyDeck on your Mac and scan its QR code with your iPhone. The two talk directly over your own Wi-Fi, through an encrypted connection.</p>"),
-        ],
-    },
-}
-
-
-def home(lang: str) -> dict:
-    h, nav = HOME[lang], UI[lang]["nav"]
-    prefix = "" if lang == "vi" else "en/"
-    cards = "".join(f'<section class="card"><h2>{t}</h2>{b}</section>' for t, b in h["cards"])
-
-    def body(up) -> str:
-        return (
-            f'<main id="main" class="wide"><div class="hero"><h1>{h["h1"]}</h1><p class="lead">{h["lead"]}</p>'
-            f'<p class="cta"><a class="button" href="{up(prefix + "support/")}">{nav["support"]}</a>'
-            f'<a class="button quiet" href="{up(prefix + "privacy/")}">{nav["privacy"]}</a></p></div>'
-            f'<img class="shot" src="{up(f"assets/home-{lang}.webp")}" alt="{h["alt"]}" width="1600" height="778">'
-            f'<div class="apps">{cards}</div></main>'
-        )
-
-    return {"title": h["title"], "description": h["description"], "body": body}
 
 
 # --- Support ----------------------------------------------------------------
@@ -414,7 +369,7 @@ def page(s: dict, meta: str, parts: list[tuple[str, str, str]]) -> dict:
     return {"title": s["title"], "description": s["description"], "body": lambda up: html}
 
 
-PAGES = {"home": home, "support": support, "privacy": privacy}
+PAGES = {"home": lambda lang: home.page(lang, UI[lang]["nav"]), "support": support, "privacy": privacy}
 
 NOT_FOUND = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Page not found: MyDeck</title>

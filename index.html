@@ -11,19 +11,83 @@
 <link rel="alternate" hreflang="x-default" href="https://tuandiep98.github.io/MyDeckDocs/en/">
 <meta property="og:title" content="MyDeck: Biến iPhone thành bàn điều khiển cho Mac">
 <meta property="og:description" content="MyDeck biến iPhone thành bàn điều khiển cho Mac: project, cửa sổ, nhạc phim và phím tắt trong một chạm.">
-<meta property="og:image" content="https://tuandiep98.github.io/MyDeckDocs/assets/icon-192.png">
+<meta property="og:image" content="https://tuandiep98.github.io/MyDeckDocs/assets/vi/film.webp">
 <meta name="theme-color" content="#0b0d12">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
 </head>
-<body>
+<body class="dark">
 <a class="skip" href="#main">Bỏ qua tới nội dung</a>
 <header class="top"><div class="top-in">
   <a class="brand" href="./"><img src="assets/icon-192.png" alt="" width="34" height="34">MyDeck</a>
   <nav class="nav" aria-label="Trang"><a href="support/">Hỗ trợ</a> <a href="privacy/">Quyền riêng tư</a><a class="lang" href="en/" hreflang="en" lang="en">English</a></nav>
 </div></header>
-<main id="main" class="wide"><div class="hero"><h1>Bàn phím thứ hai của bạn</h1><p class="lead">MyDeck biến iPhone thành bàn điều khiển cho Mac. Đặt iPhone cạnh bàn phím: project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.</p><p class="cta"><a class="button" href="support/">Hỗ trợ</a><a class="button quiet" href="privacy/">Quyền riêng tư</a></p></div><img class="shot" src="assets/home-vi.webp" alt="iPhone chạy MyDeck đặt trước một chiếc MacBook, hiện các project, nút phím tắt và mức dùng máy." width="1600" height="778"><div class="apps"><section class="card"><h2>MyDeck trên iPhone</h2><p>Deck để bạn chạm. Có thể thử deck mẫu mà không cần Mac.</p><p>Cần iOS 26 trở lên.</p></section><section class="card"><h2>MyDeck Companion trên Mac</h2><p>Nằm trên thanh menu, nhận thao tác từ iPhone và thực hiện trên Mac.</p><p>Cần macOS 26 trở lên.</p></section><section class="card"><h2>Kết nối</h2><p>Mở MyDeck trên Mac, quét mã QR bằng iPhone là xong. Hai máy nói chuyện trực tiếp qua <span class="nb">Wi-Fi</span> của bạn, trên kết nối mã hoá.</p></section></div></main>
+<main id="main" class="home">
+<section class="hero">
+  <h1>Bàn phím thứ hai của bạn</h1>
+  <p class="lead">MyDeck biến iPhone thành bàn điều khiển cho Mac. Project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.</p>
+  <p class="cta"><a class="button" id="watch" href="assets/vi/film.mp4">Xem phim có tiếng</a><a class="button quiet" href="#connect">Cách kết nối</a></p>
+  <p class="status">Đang chuẩn bị lên App Store. Cần iOS 26 và macOS 26.</p>
+  <div class="film">
+    <video id="film" src="assets/vi/film.mp4" poster="assets/vi/film.webp" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="Phim 30 giây: iPhone quét mã trên Mac để kết nối, rồi deck đổi theo việc đang làm trên Mac."></video>
+    <div id="film-bar" hidden><button id="film-play" type="button" data-on="Tạm dừng" data-off="Phát"></button><button id="film-sound" type="button" data-on="Tắt tiếng" data-off="Bật tiếng"></button></div>
+  </div>
+</section>
+
+<section class="decks">
+  <h2>Mở app nào, deck đổi theo</h2>
+  <p class="sub">Không cần tự đổi màn. MyDeck nhìn app đang mở trên Mac rồi đưa đúng deck lên iPhone.</p>
+  <fieldset><legend class="hide">Chọn deck</legend><input type="radio" name="deck" id="d-code" checked><label for="d-code">Code</label><input type="radio" name="deck" id="d-movie"><label for="d-movie">Movie</label><input type="radio" name="deck" id="d-night"><label for="d-night">Night Code</label><input type="radio" name="deck" id="d-neutral"><label for="d-neutral">Neutral</label></fieldset>
+  <div class="fit flat"><div class="phone"><img class="s-code" src="assets/vi/deck-code.webp" alt="Deck Code trên iPhone: sáu project, hàng phím tắt, CPU, RAM, ổ đĩa, mức dùng AI, pin và đoạn vừa copy." width="1520" height="700" loading="lazy"><img class="s-movie" src="assets/vi/deck-movie.webp" alt="Deck Movie trên iPhone: bìa phim, nút phát, thanh âm lượng và độ sáng." width="1520" height="700" loading="lazy"><img class="s-night" src="assets/vi/deck-night.webp" alt="Deck Night Code trên iPhone, giống deck Code nhưng tông màu cam ấm." width="1520" height="700" loading="lazy"><img class="s-neutral" src="assets/vi/deck-neutral.webp" alt="Deck Neutral trên iPhone: các app, phím tắt, bài đang phát và lịch." width="1520" height="700" loading="lazy"></div></div>
+  <div class="notes"><p class="s-code">Mở project, sắp cửa sổ, xem CPU, RAM và mức dùng AI.</p><p class="s-movie">Tua phim, chỉnh âm lượng và độ sáng, hẹn giờ tắt.</p><p class="s-night">Tông ấm cho mắt khi bạn code sau 22 giờ, kèm đồng hồ nhắc nghỉ.</p><p class="s-neutral">App, phím tắt, nhạc và lịch cho mọi lúc còn lại.</p></div>
+</section>
+
+<section class="tiles">
+  <h2>Từng ô, chăm chút</h2>
+  <p class="sub">Mỗi ô làm một việc và cho thấy ngay việc đó đang ra sao.</p>
+  <div class="bento"><figure class="f-player"><div class="pic"><img src="assets/vi/tile-player.webp" alt="" width="760" height="939" loading="lazy" class="tile"></div><figcaption><strong>Đang phát</strong>Bìa, tua và điều khiển nhạc phim đang mở trên Mac.</figcaption></figure><div><figure class="f-agent"><div class="pic"><img src="assets/vi/tile-agent.webp" alt="" width="696" height="356" loading="lazy" class="tile"></div><figcaption><strong>Mức dùng AI</strong>Đã dùng bao nhiêu, bao giờ được làm mới.</figcaption></figure><figure class="f-calendar"><div class="pic"><img src="assets/vi/tile-calendar.webp" alt="" width="696" height="378" loading="lazy" class="tile"></div><figcaption><strong>Lịch</strong>Cuộc hẹn kế tiếp, còn bao lâu nữa.</figcaption></figure></div><div><figure class="f-clips"><div class="pic"><img src="assets/vi/tile-clips.webp" alt="" width="696" height="471" loading="lazy" class="tile"></div><figcaption><strong>Vừa copy</strong>Chạm để lấy lại một đoạn bạn copy lúc nãy.</figcaption></figure><figure class="f-battery"><div class="pic"><img src="assets/vi/tile-battery.webp" alt="" width="696" height="287" loading="lazy" class="tile"></div><figcaption><strong>Pin</strong>Mac, chuột và bàn phím trên một ô.</figcaption></figure></div><figure class="f-terminal"><div class="pic"><img src="assets/vi/tile-terminal.webp" alt="" width="483" height="359" loading="lazy" class="tile"></div><figcaption><strong>Project</strong>Mở, đưa ra trước hoặc thu gọn bằng một chạm.</figcaption></figure><figure class="f-sliders"><div class="pic"><img src="assets/vi/tile-volume.webp" alt="" width="613" height="225" loading="lazy" class="tile"><img src="assets/vi/tile-brightness.webp" alt="" width="611" height="225" loading="lazy" class="tile"></div><figcaption><strong>Âm lượng và độ sáng</strong>Kéo để chỉnh. Nhấn giữ để chỉnh từng thiết bị.</figcaption></figure><figure class="f-meters"><div class="pic"><img src="assets/vi/tile-cpu.webp" alt="" width="483" height="114" loading="lazy" class="tile"><img src="assets/vi/tile-ram.webp" alt="" width="483" height="114" loading="lazy" class="tile"><img src="assets/vi/tile-ssd.webp" alt="" width="483" height="114" loading="lazy" class="tile"></div><figcaption><strong>CPU, RAM, ổ đĩa</strong>Liếc một cái là biết Mac đang bận tới đâu.</figcaption></figure></div>
+</section>
+
+<div class="halves"><section class="half unlock"><h2>Nhìn iPhone, mở Mac</h2><p>Chạm iPhone, Face ID xác nhận, Mac tự mở khoá. Mật khẩu nằm lại trong Keychain của Mac.</p><div class="fit up"><div class="phone"><img src="assets/vi/phone-lock.webp" alt="iPhone hiện Mac đang khoá, với nút Face ID và bài đang phát." width="720" height="1563" loading="lazy"></div></div></section><section class="half edit"><h2>Sắp xếp theo ý bạn</h2><p>Nhấn giữ nền, rồi kéo, thêm hoặc gỡ ô như trên Màn hình chính. Lỡ tay thì hoàn tác.</p><div class="fit up"><div class="phone"><img src="assets/vi/phone-edit.webp" alt="Deck Code ở chế độ sửa, mỗi ô có dấu trừ để gỡ." width="720" height="1563" loading="lazy"></div></div></section></div>
+
+<section class="connect" id="connect">
+  <div><h2>Quét một lần là xong</h2><ol class="steps"><li>Mở MyDeck trên Mac. Mã QR hiện ngay lần đầu.</li><li>Mở MyDeck trên iPhone, chạm <strong>Quét mã trên Mac</strong>.</li><li>Hướng camera vào mã. Lần sau iPhone tự kết nối.</li></ol><p>Hai máy nói chuyện thẳng với nhau qua <span class="nb">Wi-Fi</span> của bạn, trên kết nối mã hoá. Không cần tài khoản, không qua máy chủ nào.</p></div>
+  <img src="assets/vi/mac-scan.webp" alt="MacBook hiện mã QR của MyDeck, iPhone bên cạnh đang quét mã đó." width="1500" height="901" loading="lazy">
+</section>
+
+<section class="shots">
+  <h2>MyDeck, từng màn một</h2>
+  <ul tabindex="0" role="region" aria-label="Ảnh màn hình, cuộn ngang để xem thêm"><li><img src="assets/vi/shot-code.webp" alt="Biến iPhone thành bàn điều khiển Mac" width="1080" height="1173" loading="lazy"></li><li><img src="assets/vi/shot-lock.webp" alt="Mở khoá Mac bằng Face ID" width="540" height="1173" loading="lazy"></li><li><img src="assets/vi/shot-movie.webp" alt="Ngả lưng, cứ để iPhone lo" width="1080" height="1173" loading="lazy"></li><li><img src="assets/vi/shot-night.webp" alt="Code khuya, mắt vẫn dịu" width="540" height="1173" loading="lazy"></li><li><img src="assets/vi/shot-neutral.webp" alt="Mọi app trong một chạm" width="540" height="1173" loading="lazy"></li><li><img src="assets/vi/shot-edit.webp" alt="Sắp xếp theo ý bạn" width="540" height="1173" loading="lazy"></li></ul>
+</section>
+
+<section class="last">
+  <h2>Hai app, một bàn điều khiển</h2>
+  <div class="pair"><section class="app"><h3>MyDeck <span>trên iPhone</span></h3><p>Deck để bạn chạm. Chưa có Mac bên cạnh vẫn thử được deck mẫu.</p><p class="need">iOS 26 trở lên</p></section><section class="app"><h3>MyDeck Companion <span>trên Mac</span></h3><p>Nằm trên thanh menu, làm trên Mac những gì bạn chạm trên iPhone.</p><p class="need">macOS 26 trở lên</p></section></div>
+  <p class="cta"><a class="button" href="support/">Hỗ trợ</a><a class="button quiet" href="privacy/">Quyền riêng tư</a></p>
+</section>
+</main>
+<script>
+(() => {
+  const film = document.getElementById('film'), play = document.getElementById('film-play'), sound = document.getElementById('film-sound');
+  const label = (b, on) => { b.textContent = on ? b.dataset.on : b.dataset.off; };
+  const show = () => { label(play, !film.paused); label(sound, !film.muted); };
+  film.controls = false; document.getElementById('film-bar').hidden = false;
+  let stopped = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const start = () => film.play().catch(() => {});
+  play.onclick = () => { stopped = !film.paused; stopped ? film.pause() : start(); };
+  sound.onclick = () => { film.muted = !film.muted; };
+  document.getElementById('watch').onclick = (e) => {
+    e.preventDefault(); film.currentTime = 0; film.muted = false; stopped = false; start();
+    film.scrollIntoView({ block: 'center' });
+  };
+  for (const e of ['play', 'pause', 'volumechange']) film.addEventListener(e, show);
+  // Only while it can be seen, unless it is playing aloud.
+  new IntersectionObserver(([x]) => { x.isIntersecting ? stopped || start() : film.muted && film.pause(); }, { threshold: 0.25 }).observe(film);
+  show();
+})();
+</script>
 <footer><div class="foot">
   <div><strong>MyDeck</strong><small>Bàn phím thứ hai của bạn.</small><small>© 2026 Tuấn Điệp</small></div>
   <nav aria-label="Liên kết"><a href="support/">Hỗ trợ</a> <a href="privacy/">Quyền riêng tư</a> <a href="mailto:tuandiep98usa@gmail.com">tuandiep98usa@gmail.com</a></nav>
