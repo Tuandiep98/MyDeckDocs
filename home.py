@@ -3,6 +3,9 @@
 Pictures are the app's own screens (assets/vi, assets/en); assets/<lang>/film.mp4 is the film.
 """
 
+# The Mac app is not in the Mac App Store: a release in this repo holds it, always under this name.
+MAC_APP = "https://github.com/Tuandiep98/MyDeckDocs/releases/latest/download/MyDeck-Mac.zip"
+
 WORDS = {
     "vi": {
         "title": "MyDeck: Biến iPhone thành bàn điều khiển cho Mac",
@@ -10,7 +13,7 @@ WORDS = {
         "h1": "Bàn phím thứ hai của bạn",
         "lead": "MyDeck biến iPhone thành bàn điều khiển cho Mac. Project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.",
         "watch": "Xem phim có tiếng", "how": "Cách kết nối",
-        "status": "Đang chuẩn bị lên App Store. Cần iOS 26 và macOS 26.",
+        "status": "App iPhone đang chuẩn bị lên App Store. App Mac <a href=\"#apps\">tải được ngay</a>. Cần iOS 26 và macOS 26.",
         "film": "Phim 30 giây: iPhone quét mã trên Mac để kết nối, rồi deck đổi theo việc đang làm trên Mac.",
         "sound_on": "Bật tiếng", "sound_off": "Tắt tiếng", "pause": "Tạm dừng", "play": "Phát",
         "decks_h": "Mở app nào, deck đổi theo", "decks_p": "Không cần tự đổi màn. MyDeck nhìn app đang mở trên Mac rồi đưa đúng deck lên iPhone.",
@@ -42,6 +45,7 @@ WORDS = {
         "shots": {"code": "Biến iPhone thành bàn điều khiển Mac", "lock": "Mở khoá Mac bằng Face ID", "movie": "Ngả lưng, cứ để iPhone lo", "night": "Code khuya, mắt vẫn dịu", "neutral": "Mọi app trong một chạm", "edit": "Sắp xếp theo ý bạn"},
         "apps": [("MyDeck", "trên iPhone", "Deck để bạn chạm. Chưa có Mac bên cạnh vẫn thử được deck mẫu.", "iOS 26 trở lên"), ("MyDeck Companion", "trên Mac", "Nằm trên thanh menu, làm trên Mac những gì bạn chạm trên iPhone.", "macOS 26 trở lên")],
         "apps_h": "Hai app, một bàn điều khiển",
+        "get": ("Sắp có trên App Store", "Tải cho Mac"), "get_note": "Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.",
     },
     "en": {
         "title": "MyDeck: Turn your iPhone into a control deck for your Mac",
@@ -49,7 +53,7 @@ WORDS = {
         "h1": "Your second keyboard",
         "lead": "MyDeck turns your iPhone into a control deck for your Mac. Projects, windows, media and shortcuts are one tap away.",
         "watch": "Watch with sound", "how": "How to connect",
-        "status": "Coming to the App Store. Requires iOS 26 and macOS 26.",
+        "status": "The iPhone app is coming to the App Store. The Mac app is <a href=\"#apps\">ready to download</a>. Requires iOS 26 and macOS 26.",
         "film": "A 30-second film: the iPhone scans a code on the Mac to connect, then the deck follows what you do on the Mac.",
         "sound_on": "Sound on", "sound_off": "Sound off", "pause": "Pause", "play": "Play",
         "decks_h": "Your deck follows your apps", "decks_p": "No screens to switch. MyDeck sees which app is open on your Mac and brings up the right deck on your iPhone.",
@@ -81,6 +85,7 @@ WORDS = {
         "shots": {"code": "Turn your iPhone into a Mac control deck", "lock": "Unlock your Mac with Face ID", "movie": "Sit back and take control", "night": "Easy on the eyes after dark", "neutral": "Every app, one tap away", "edit": "Make it yours"},
         "apps": [("MyDeck", "on iPhone", "The deck you tap. No Mac nearby? Try the sample deck.", "iOS 26 or later"), ("MyDeck Companion", "on Mac", "Lives in the menu bar, and does on the Mac what you tap on the iPhone.", "macOS 26 or later")],
         "apps_h": "Two apps, one control deck",
+        "get": ("Coming to the App Store", "Download for Mac"), "get_note": "Open the download, then drag MyDeck to your Applications folder.",
     },
 }
 
@@ -137,7 +142,9 @@ def page(lang: str, nav: dict) -> dict:
         notes = "".join(f'<p class="s-{k}">{text}</p>' for k, _, text, _ in w["decks"])
         shots = "".join(f'<li><img src="{a}shot-{k}.webp" alt="{alt}" width="{1080 if k in ("code", "movie") else 540}" height="1173" loading="lazy"></li>'
                         for k, alt in w["shots"].items())
-        apps = "".join(f'<section class="app"><h3>{name} <span>{where}</span></h3><p>{text}</p><p class="need">{need}</p></section>' for name, where, text, need in w["apps"])
+        gets = (f'<p class="get"><span class="soon">{w["get"][0]}</span></p>',
+                f'<p class="get"><a class="button" href="{MAC_APP}">{w["get"][1]}</a></p><p class="after">{w["get_note"]}</p>')
+        apps = "".join(f'<section class="app"><h3>{name} <span>{where}</span></h3><p>{text}</p><p class="need">{need}</p>{get}</section>' for (name, where, text, need), get in zip(w["apps"], gets))
         steps = "".join(f"<li>{s}</li>" for s in w["connect"])
         return f"""<main id="main" class="home">
 <section class="hero">
@@ -177,10 +184,10 @@ def page(lang: str, nav: dict) -> dict:
   <ul tabindex="0" role="region" aria-label="{w['shots_label']}">{shots}</ul>
 </section>
 
-<section class="last">
+<section class="last" id="apps">
   <h2>{w['apps_h']}</h2>
   <div class="pair">{apps}</div>
-  <p class="cta"><a class="button" href="{up(prefix + 'support/')}">{nav['support']}</a><a class="button quiet" href="{up(prefix + 'privacy/')}">{nav['privacy']}</a></p>
+  <p class="cta"><a class="button quiet" href="{up(prefix + 'support/')}">{nav['support']}</a><a class="button quiet" href="{up(prefix + 'privacy/')}">{nav['privacy']}</a></p>
 </section>
 </main>
 {SCRIPT}"""

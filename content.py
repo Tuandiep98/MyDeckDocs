@@ -9,7 +9,7 @@ import home
 
 EMAIL = "tuandiep98usa@gmail.com"
 OPERATOR = "Tuấn Điệp"
-EFFECTIVE = {"vi": "25/12/2026", "en": "25 December 2026"}
+EFFECTIVE = {"vi": "26/12/2026", "en": "26 December 2026"}
 
 UI = {
     "vi": {
@@ -36,19 +36,20 @@ UI = {
 STEPS = {
     "vi": """
 <ol class="steps">
-<li>Cài MyDeck trên cả iPhone và Mac, rồi để hai máy cùng một mạng Wi-Fi.</li>
+<li>Cài MyDeck trên cả iPhone và Mac, rồi để hai máy cùng một mạng Wi-Fi. App Mac <a href="MAC_APP">tải tại đây</a>: mở file vừa tải rồi kéo MyDeck vào thư mục Ứng dụng.</li>
 <li>Mở MyDeck trên Mac. Lần đầu, cửa sổ chào mừng hiện mã QR. Muốn mở lại mã, bấm biểu tượng MyDeck trên thanh menu, rồi bấm nút mã QR.</li>
 <li>Mở MyDeck trên iPhone, cho phép truy cập mạng cục bộ, chạm <strong>Quét mã trên Mac</strong> và hướng camera vào mã.</li>
 </ol>
 <p>Lần sau iPhone tự kết nối. Không quét được thì chọn Mac của bạn trong danh sách trên iPhone, rồi nhập mã 6 số hiện trên Mac.</p>""",
     "en": """
 <ol class="steps">
-<li>Install MyDeck on both your iPhone and your Mac, and put them on the same Wi-Fi network.</li>
+<li>Install MyDeck on both your iPhone and your Mac, and put them on the same Wi-Fi network. <a href="MAC_APP">Download the Mac app here</a>, open the download, then drag MyDeck to your Applications folder.</li>
 <li>Open MyDeck on your Mac. The first time, a welcome window shows a QR code. To see the code again, click the MyDeck icon in the menu bar, then the QR code button.</li>
 <li>Open MyDeck on your iPhone, allow local network access, tap <strong>Scan Code on Mac</strong> and point the camera at the code.</li>
 </ol>
 <p>After that your iPhone connects by itself. If you can't scan, choose your Mac in the list on the iPhone and enter the 6-digit code shown on the Mac.</p>""",
 }
+STEPS = {lang: text.replace("MAC_APP", home.MAC_APP) for lang, text in STEPS.items()}
 
 FAQ = {
     "vi": [
@@ -260,9 +261,9 @@ PRIVACY = {
 <tr><td>Mac</td><td>Thông báo</td><td>Báo khi một iPhone vừa mở khoá Mac</td></tr>
 </tbody></table></div>"""),
             ("others", "Apple, email và trang web này", """
-<p>Apple xử lý việc tải app theo chính sách của Apple. Nếu bạn cho phép chia sẻ dữ liệu phân tích với nhà phát triển trong Cài đặt của máy, Apple có thể gửi cho tôi báo cáo lỗi và số liệu sử dụng không nêu danh tính.</p>
+<p>Apple xử lý việc tải app iPhone từ App Store theo chính sách của Apple. Nếu bạn cho phép chia sẻ dữ liệu phân tích với nhà phát triển trong Cài đặt của máy, Apple có thể gửi cho tôi báo cáo lỗi và số liệu sử dụng không nêu danh tính.</p>
 <p>Nếu bạn gửi email, tôi dùng địa chỉ và nội dung thư chỉ để trả lời và sửa lỗi. Bạn có thể yêu cầu xoá thư bất cứ lúc nào.</p>
-<p>Trang web này không dùng cookie hay công cụ phân tích. GitHub Pages lưu trữ trang và có thể ghi lại địa chỉ IP của người truy cập theo chính sách của GitHub.</p>"""),
+<p>Trang web này không dùng cookie hay công cụ phân tích. GitHub Pages lưu trữ trang và có thể ghi lại địa chỉ IP của người truy cập theo chính sách của GitHub. App Mac cũng được tải từ GitHub; tôi chỉ thấy tổng số lượt tải.</p>"""),
             ("delete", "Xoá dữ liệu", """
 <ul>
 <li><strong>Một iPhone đã ghép nối:</strong> trên Mac, mở <strong>Cài đặt › Thiết bị</strong> và bấm <strong>Gỡ</strong>.</li>
@@ -333,7 +334,7 @@ PRIVACY = {
             ("others", "Apple, email and this website", """
 <p>Apple handles App Store downloads under its own policy. If you allow sharing analytics with developers in your device's Settings, Apple may send me crash reports and usage figures that don't identify you.</p>
 <p>If you email me, I use your address and message only to answer you and fix problems. You can ask me to delete them at any time.</p>
-<p>This website uses no cookies and no analytics. GitHub Pages hosts it and may log visitors' IP addresses under GitHub's policy.</p>"""),
+<p>This website uses no cookies and no analytics. GitHub Pages hosts it and may log visitors' IP addresses under GitHub's policy. The Mac app is downloaded from GitHub too; I only see the total number of downloads.</p>"""),
             ("delete", "Deleting your data", """
 <ul>
 <li><strong>A paired iPhone:</strong> on the Mac, open <strong>Settings › Devices</strong> and click <strong>Remove</strong>.</li>

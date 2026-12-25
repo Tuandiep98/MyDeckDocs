@@ -11,6 +11,10 @@ Public pages for the MyDeck apps (iPhone and Mac), for GitHub Pages:
 
 Both apps share these pages; `#iphone` and `#mac` jump to one app's part.
 
+The Mac app is a [release](https://github.com/Tuandiep98/MyDeckDocs/releases) of this repo. The pages link to the
+newest one's `MyDeck-Mac.zip`, so a new version needs only a new release with a file of that name
+(made by `scripts/release-mac.sh` in the MyDeck repo).
+
 Plain static HTML, no build step on the server. Edit `home.py` (the home
 page), `content.py` (support and privacy) or `build.py` (the shared layout), run `python3 build.py`, and commit the generated
 files with it. `assets/site.css` styles every page, `assets/home.css` the

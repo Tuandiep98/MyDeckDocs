@@ -117,6 +117,11 @@ main.home { max-width: none; padding: 0; overflow-x: clip; }
 .app h3 span { color: var(--ink-2); font-weight: 500; }
 .app p { color: var(--ink-2); margin: 0 0 8px; }
 .app .need { color: var(--ink); font-weight: 600; font-size: 15px; margin: 0; }
+.status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.home .last { scroll-margin-top: 20px; }
+.app .get { margin: 20px 0 0; min-height: 48px; display: flex; align-items: center; }
+.app .soon { color: var(--ink-2); }
+.app .after { font-size: 15px; margin: 12px 0 0; }
 .last .cta { justify-content: center; }
 
 @media (max-width: 820px) {
