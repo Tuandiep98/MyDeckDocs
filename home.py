@@ -6,14 +6,19 @@ Pictures are the app's own screens (assets/vi, assets/en); assets/<lang>/film.mp
 # The Mac app is not in the Mac App Store: a release in this repo holds it, always under this name.
 MAC_APP = "https://github.com/Tuandiep98/MyDeckDocs/releases/latest/download/MyDeck-Mac.zip"
 
+MAC_VERSION, MAC_SIZE = "1.0", "4 MB"
+
+DOWN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v11m0 0 4.6-4.6M12 14.5 7.4 9.9M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+PLAY = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 4.6v14.800a1 1 0 0 0 1.5.86l12.200-7.400a1 1 0 0 0 0-1.72L8.500 3.740A1 1 0 0 0 7 4.6Z" fill="currentColor"/></svg>'
+
 WORDS = {
     "vi": {
         "title": "MyDeck: Biến iPhone thành bàn điều khiển cho Mac",
         "description": "MyDeck biến iPhone thành bàn điều khiển cho Mac: project, cửa sổ, nhạc phim và phím tắt trong một chạm.",
         "h1": "Bàn phím thứ hai của bạn",
         "lead": "MyDeck biến iPhone thành bàn điều khiển cho Mac. Project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.",
-        "watch": "Xem phim có tiếng", "how": "Cách kết nối",
-        "status": "App iPhone đang chuẩn bị lên App Store. App Mac <a href=\"#apps\">tải được ngay</a>. Cần iOS 26 và macOS 26.",
+        "watch": "Xem phim",
+        "status": f"Phiên bản {MAC_VERSION} · {MAC_SIZE} · macOS 26 trở lên", "soon": "App iPhone sắp có trên App Store.", "on_phone": "Mở trang này trên Mac để tải.",
         "film": "Phim 30 giây: iPhone quét mã trên Mac để kết nối, rồi deck đổi theo việc đang làm trên Mac.",
         "sound_on": "Bật tiếng", "sound_off": "Tắt tiếng", "pause": "Tạm dừng", "play": "Phát",
         "decks_h": "Mở app nào, deck đổi theo", "decks_p": "Không cần tự đổi màn. MyDeck nhìn app đang mở trên Mac rồi đưa đúng deck lên iPhone.",
@@ -52,8 +57,8 @@ WORDS = {
         "description": "MyDeck turns your iPhone into a control deck for your Mac: projects, windows, media and shortcuts, one tap away.",
         "h1": "Your second keyboard",
         "lead": "MyDeck turns your iPhone into a control deck for your Mac. Projects, windows, media and shortcuts are one tap away.",
-        "watch": "Watch with sound", "how": "How to connect",
-        "status": "The iPhone app is coming to the App Store. The Mac app is <a href=\"#apps\">ready to download</a>. Requires iOS 26 and macOS 26.",
+        "watch": "Watch the film",
+        "status": f"Version {MAC_VERSION} · {MAC_SIZE} · macOS 26 or later", "soon": "The iPhone app is coming to the App Store.", "on_phone": "Open this page on your Mac to download.",
         "film": "A 30-second film: the iPhone scans a code on the Mac to connect, then the deck follows what you do on the Mac.",
         "sound_on": "Sound on", "sound_off": "Sound off", "pause": "Pause", "play": "Play",
         "decks_h": "Your deck follows your apps", "decks_p": "No screens to switch. MyDeck sees which app is open on your Mac and brings up the right deck on your iPhone.",
@@ -143,15 +148,15 @@ def page(lang: str, nav: dict) -> dict:
         shots = "".join(f'<li><img src="{a}shot-{k}.webp" alt="{alt}" width="{1080 if k in ("code", "movie") else 540}" height="1173" loading="lazy"></li>'
                         for k, alt in w["shots"].items())
         gets = (f'<p class="get"><span class="soon">{w["get"][0]}</span></p>',
-                f'<p class="get"><a class="button" href="{MAC_APP}">{w["get"][1]}</a></p><p class="after">{w["get_note"]}</p>')
+                f'<p class="get"><a class="button big" href="{MAC_APP}">{DOWN}{w["get"][1]}</a></p><p class="after"><strong class="on-phone">{w["on_phone"]}</strong>{w["get_note"]}</p>')
         apps = "".join(f'<section class="app"><h3>{name} <span>{where}</span></h3><p>{text}</p><p class="need">{need}</p>{get}</section>' for (name, where, text, need), get in zip(w["apps"], gets))
         steps = "".join(f"<li>{s}</li>" for s in w["connect"])
         return f"""<main id="main" class="home">
 <section class="hero">
   <h1>{w['h1']}</h1>
   <p class="lead">{w['lead']}</p>
-  <p class="cta"><a class="button" id="watch" href="{a}film.mp4">{w['watch']}</a><a class="button quiet" href="#connect">{w['how']}</a></p>
-  <p class="status">{w['status']}</p>
+  <p class="cta"><a class="button big" href="{MAC_APP}">{DOWN}{w['get'][1]}</a><a class="button big quiet" id="watch" href="{a}film.mp4">{PLAY}{w['watch']}</a></p>
+  <p class="status"><strong class="on-phone">{w['on_phone']}</strong>{w['status']}<br>{w['soon']}</p>
   <div class="film">
     <video id="film" src="{a}film.mp4" poster="{a}film.webp" width="1920" height="1080" muted loop playsinline controls preload="metadata" aria-label="{w['film']}"></video>
     <div id="film-bar" hidden><button id="film-play" type="button" data-on="{w['pause']}" data-off="{w['play']}"></button><button id="film-sound" type="button" data-on="{w['sound_off']}" data-off="{w['sound_on']}"></button></div>

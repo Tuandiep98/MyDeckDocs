@@ -117,7 +117,9 @@ main.home { max-width: none; padding: 0; overflow-x: clip; }
 .app h3 span { color: var(--ink-2); font-weight: 500; }
 .app p { color: var(--ink-2); margin: 0 0 8px; }
 .app .need { color: var(--ink); font-weight: 600; font-size: 15px; margin: 0; }
-.status a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.on-phone { display: none; color: var(--ink); font-weight: 600; }
+@media (hover: none) and (pointer: coarse) { .on-phone { display: block; } }
+.hero .button.big:not(.quiet) { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14) inset, 0 10px 44px rgba(24, 110, 255, 0.5); }
 .home .last { scroll-margin-top: 20px; }
 .app .get { margin: 20px 0 0; min-height: 48px; display: flex; align-items: center; }
 .app .soon { color: var(--ink-2); }
@@ -130,6 +132,7 @@ main.home { max-width: none; padding: 0; overflow-x: clip; }
   .connect > div { order: 0; }
 }
 @media (max-width: 560px) {
+  .hero .cta { flex-direction: column; width: max-content; margin-inline: auto; }
   .pair { grid-template-columns: 1fr; }
   .app + .app { border-left: 0; border-top: 1px solid var(--line); }
   .bento { grid-template-columns: 1fr 1fr; column-gap: 14px; }

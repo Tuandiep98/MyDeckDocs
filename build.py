@@ -11,6 +11,7 @@ works at https://<user>.github.io/MyDeckDocs/ and on a custom domain alike.
 from pathlib import Path
 
 import content as C
+import home
 
 ROOT = Path(__file__).resolve().parent
 SITE = "https://tuandiep98.github.io/MyDeckDocs/"
@@ -67,6 +68,7 @@ def layout(page: str, lang: str) -> str:
 <header class="top"><div class="top-in">
   <a class="brand" href="{up(path_of('home', lang))}"><img src="{up('assets/icon-192.png')}" alt="" width="34" height="34">MyDeck</a>
   <nav class="nav" aria-label="{t['nav_label']}">{links(True)}<a class="lang" href="{up(path_of(page, other))}" hreflang="{other}" lang="{other}">{t['switch']}</a></nav>
+  <a class="button top-get" href="{home.MAC_APP}">{home.DOWN}{home.WORDS[lang]['get'][1]}</a>
 </div></header>
 {data['body'](up).replace('Wi-Fi', '<span class="nb">Wi-Fi</span>')}
 <footer><div class="foot">

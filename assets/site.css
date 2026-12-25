@@ -181,10 +181,13 @@ a:hover {
   border: 1px solid var(--line);
   font-weight: 600 !important;
 }
+.button.top-get { min-height: 44px; padding: 0 18px; font-size: 15px; white-space: nowrap; }
 @media (max-width: 760px) {
   .top-in {
     flex-wrap: wrap;
   }
+  /* A phone cannot use the Mac app: the pages themselves still link to it. */
+  .button.top-get { display: none; }
   .nav {
     margin-left: 0;
     width: 100%;
@@ -383,6 +386,8 @@ details > :last-child {
   background: var(--brand);
   color: #fff;
 }
+.button svg { flex: none; }
+.button.big { min-height: 60px; padding: 0 30px; font-size: 19px; gap: 10px; justify-content: center; }
 .button:hover {
   filter: brightness(0.95);
 }
