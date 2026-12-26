@@ -87,8 +87,9 @@ def main() -> None:
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text(layout(page, lang), encoding="utf-8")
             print(out.relative_to(ROOT))
-    (ROOT / "pair").mkdir(exist_ok=True)
-    (ROOT / "pair/index.html").write_text(C.PAIR, encoding="utf-8")
+    for name, page in (("pair", C.PAIR), ("mac", C.GET_MAC)):
+        (ROOT / name).mkdir(exist_ok=True)
+        (ROOT / name / "index.html").write_text(page, encoding="utf-8")
     (ROOT / "404.html").write_text(C.NOT_FOUND, encoding="utf-8")
     (ROOT / ".nojekyll").write_text("", encoding="utf-8")
 

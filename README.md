@@ -10,7 +10,10 @@ Public pages for the MyDeck apps (iPhone and Mac), for GitHub Pages:
 | Privacy Policy | `/privacy/` | `/en/privacy/` |
 
 `/pair/` is where the QR code in the Mac app leads when a camera reads it (`PAIR` in `content.py`). Apps in
-use point to it: do not move it.
+use point to it: do not move it. `/mac/` is where the iPhone app sends people for the Mac app (`GET_MAC`); the
+same goes for it.
+
+Once the iPhone app is in the App Store, set `RELEASED` in `home.py`: every page then links to it.
 
 Both apps share these pages; `#iphone` and `#mac` jump to one app's part.
 

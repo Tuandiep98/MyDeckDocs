@@ -398,9 +398,10 @@ NOT_FOUND = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <p><a class="button" href="/MyDeckDocs/en/">Home</a> <a class="button quiet" href="/MyDeckDocs/" lang="vi">Trang chủ</a></p></main></body></html>
 """
 
-# What the QR code on the Mac opens in a camera (DeckKit's PairingLink.page). One page for both languages:
-# the code cannot know which one its reader wants. The link is all in the fragment, which never leaves the phone.
-PAIR = """<!doctype html>
+# Two pages the apps lead to, each one page for both languages: whoever opens it is not known beforehand.
+# Without scripts they stay in English.
+def _single(style: str, main: str, script: str) -> str:
+    return f"""<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -412,32 +413,43 @@ PAIR = """<!doctype html>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/home.css">
 <style>
-.join { min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 32px 24px; gap: 14px; }
-.join img { border-radius: 24px; }
-.join h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 12px 0 0; }
-.join p { color: var(--ink-2); max-width: 34ch; margin: 0; overflow-wrap: anywhere; }
-.join .button { margin: 14px 0; }
-.join small { color: var(--ink-2); font-size: 15px; max-width: 36ch; }
-[hidden] { display: none !important; }
-</style>
+.join {{ min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 32px 24px; gap: 14px; }}
+.join img {{ border-radius: 24px; }}
+.join h1 {{ font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 12px 0 0; }}
+.join p {{ color: var(--ink-2); max-width: 34ch; margin: 0; overflow-wrap: anywhere; }}
+.join .button {{ margin: 14px 0; }}
+.join small {{ color: var(--ink-2); font-size: 15px; max-width: 36ch; }}
+[hidden] {{ display: none !important; }}
+{style}</style>
 </head>
 <body class="dark">
 <main class="join" id="main">
 <img src="../assets/icon-192.png" alt="" width="104" height="104">
-<h1 id="title">MyDeck</h1>
+{main}
+<small><a id="home" href="../en/">What is MyDeck?</a></small>
+</main>
+<script>
+(() => {{
+  const vi = (navigator.language || '').toLowerCase().startsWith('vi');
+  const say = (id, text) => {{ document.getElementById(id).textContent = text; }};
+  document.documentElement.lang = vi ? 'vi' : 'en';
+  if (vi) {{ document.getElementById('home').href = '../'; say('home', 'MyDeck là gì?'); }}
+{script}}})();
+</script>
+</body>
+</html>
+"""
+
+
+# What the QR code on the Mac opens in a camera (DeckKit's PairingLink.page). The link is all in the
+# fragment, which never leaves the phone.
+PAIR = _single("", f"""<h1 id="title">MyDeck</h1>
 <p id="text">Open MyDeck on your iPhone and tap Scan Code on Mac.</p>
 <a class="button big" id="open" hidden></a>
 <small id="note"></small>
-<small><a id="home" href="../en/">MyDeck</a></small>
-</main>
-<script>
-(() => {
-  const vi = (navigator.language || '').toLowerCase().startsWith('vi'), link = new URLSearchParams(location.hash.slice(1).replaceAll('+', '%2B'));
+<a class="button quiet" id="store" href="{home.APP_STORE}" hidden></a>""", """\
+  const link = new URLSearchParams(location.hash.slice(1).replaceAll('+', '%2B'));
   const mac = link.get('n'), whole = link.get('v') === '1' && mac && link.get('k') && link.get('c');
-  const say = (id, text) => { document.getElementById(id).textContent = text; };
-  document.documentElement.lang = vi ? 'vi' : 'en';
-  if (vi) document.getElementById('home').href = '../';
-  say('home', vi ? 'MyDeck là gì?' : 'What is MyDeck?');
   if (!whole) {
     say('title', vi ? 'Kết nối với Mac' : 'Connect to your Mac');
     say('text', vi ? 'Mở MyDeck trên Mac để hiện mã QR, rồi quét mã bằng iPhone.' : 'Open MyDeck on your Mac to show the QR code, then scan it with your iPhone.');
@@ -445,13 +457,35 @@ PAIR = """<!doctype html>
   }
   say('title', vi ? 'Kết nối iPhone với Mac' : 'Connect iPhone to Mac');
   say('text', mac);
-  const open = document.getElementById('open');
+  const open = document.getElementById('open'), store = document.getElementById('store'), released = RELEASED;
   open.href = 'mydeck://pair?' + location.hash.slice(1);
   open.textContent = vi ? 'Mở MyDeck' : 'Open MyDeck';
   open.hidden = false;
-  say('note', vi ? 'Chưa cài MyDeck trên iPhone này? App sắp có trên App Store. Cài xong, quét lại mã trên Mac.' : 'MyDeck not on this iPhone yet? It is coming to the App Store. Once installed, scan the code on your Mac again.');
-})();
-</script>
-</body>
-</html>
-"""
+  store.textContent = vi ? 'Tải trên App Store' : 'Get it on the App Store';
+  store.hidden = !released;
+  say('note', vi ? `Chưa cài MyDeck trên iPhone này?${released ? '' : ' App sắp có trên App Store.'} Cài xong, quét lại mã trên Mac.` : `MyDeck not on this iPhone yet?${released ? '' : ' It is coming to the App Store.'} Once installed, scan the code on your Mac again.`);
+""".replace("RELEASED", "true" if home.RELEASED else "false"))
+
+# Where the iPhone app sends people for the Mac app (DeckKit's DeckConstants.macAppPage): read on the Mac,
+# often typed there, so the address stays short.
+GET_MAC = _single(""".join ol { color: var(--ink-2); text-align: left; margin: 0 0 6px; padding-left: 1.3em; max-width: 36ch; }
+.join li { margin: 6px 0; }
+.join .button svg { margin-left: -4px; }
+""", f"""<h1 id="title">MyDeck for Mac</h1>
+<p class="on-phone" id="phone">Open this page on your Mac to download.</p>
+<a class="button big" href="{home.MAC_APP}">{home.DOWN}<span id="get">Download for Mac</span></a>
+<ol>
+<li id="s1">Open the download, then drag MyDeck to your Applications folder.</li>
+<li id="s2">Open MyDeck. It shows a QR code.</li>
+<li id="s3">On your iPhone, tap Scan Code on Mac and point the camera at the code.</li>
+</ol>
+<small id="need">Version {home.MAC_VERSION} · {home.MAC_SIZE} · macOS 26 or later</small>""", f"""\
+  if (!vi) return;
+  say('title', 'MyDeck cho Mac');
+  say('phone', 'Mở trang này trên Mac để tải.');
+  say('get', 'Tải cho Mac');
+  say('s1', 'Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.');
+  say('s2', 'Mở MyDeck. Mã QR sẽ hiện ra.');
+  say('s3', 'Trên iPhone, chạm Quét mã trên Mac rồi hướng camera vào mã.');
+  say('need', 'Phiên bản {home.MAC_VERSION} · {home.MAC_SIZE} · macOS 26 trở lên');
+""")

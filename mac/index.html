@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>MyDeck</title>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/home.css">
+<style>
+.join { min-height: 100svh; display: grid; place-content: center; justify-items: center; text-align: center; padding: 32px 24px; gap: 14px; }
+.join img { border-radius: 24px; }
+.join h1 { font-size: clamp(30px, 8vw, 44px); line-height: 1.12; letter-spacing: -0.03em; margin: 12px 0 0; }
+.join p { color: var(--ink-2); max-width: 34ch; margin: 0; overflow-wrap: anywhere; }
+.join .button { margin: 14px 0; }
+.join small { color: var(--ink-2); font-size: 15px; max-width: 36ch; }
+[hidden] { display: none !important; }
+.join ol { color: var(--ink-2); text-align: left; margin: 0 0 6px; padding-left: 1.3em; max-width: 36ch; }
+.join li { margin: 6px 0; }
+.join .button svg { margin-left: -4px; }
+</style>
+</head>
+<body class="dark">
+<main class="join" id="main">
+<img src="../assets/icon-192.png" alt="" width="104" height="104">
+<h1 id="title">MyDeck for Mac</h1>
+<p class="on-phone" id="phone">Open this page on your Mac to download.</p>
+<a class="button big" href="https://github.com/Tuandiep98/MyDeckDocs/releases/latest/download/MyDeck-Mac.zip"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v11m0 0 4.6-4.6M12 14.5 7.4 9.9M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="get">Download for Mac</span></a>
+<ol>
+<li id="s1">Open the download, then drag MyDeck to your Applications folder.</li>
+<li id="s2">Open MyDeck. It shows a QR code.</li>
+<li id="s3">On your iPhone, tap Scan Code on Mac and point the camera at the code.</li>
+</ol>
+<small id="need">Version 1.0 · 6 MB · macOS 26 or later</small>
+<small><a id="home" href="../en/">What is MyDeck?</a></small>
+</main>
+<script>
+(() => {
+  const vi = (navigator.language || '').toLowerCase().startsWith('vi');
+  const say = (id, text) => { document.getElementById(id).textContent = text; };
+  document.documentElement.lang = vi ? 'vi' : 'en';
+  if (vi) { document.getElementById('home').href = '../'; say('home', 'MyDeck là gì?'); }
+  if (!vi) return;
+  say('title', 'MyDeck cho Mac');
+  say('phone', 'Mở trang này trên Mac để tải.');
+  say('get', 'Tải cho Mac');
+  say('s1', 'Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.');
+  say('s2', 'Mở MyDeck. Mã QR sẽ hiện ra.');
+  say('s3', 'Trên iPhone, chạm Quét mã trên Mac rồi hướng camera vào mã.');
+  say('need', 'Phiên bản 1.0 · 6 MB · macOS 26 trở lên');
+})();
+</script>
+</body>
+</html>

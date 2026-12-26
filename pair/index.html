@@ -26,16 +26,17 @@
 <p id="text">Open MyDeck on your iPhone and tap Scan Code on Mac.</p>
 <a class="button big" id="open" hidden></a>
 <small id="note"></small>
-<small><a id="home" href="../en/">MyDeck</a></small>
+<a class="button quiet" id="store" href="https://apps.apple.com/app/id6851833734" hidden></a>
+<small><a id="home" href="../en/">What is MyDeck?</a></small>
 </main>
 <script>
 (() => {
-  const vi = (navigator.language || '').toLowerCase().startsWith('vi'), link = new URLSearchParams(location.hash.slice(1).replaceAll('+', '%2B'));
-  const mac = link.get('n'), whole = link.get('v') === '1' && mac && link.get('k') && link.get('c');
+  const vi = (navigator.language || '').toLowerCase().startsWith('vi');
   const say = (id, text) => { document.getElementById(id).textContent = text; };
   document.documentElement.lang = vi ? 'vi' : 'en';
-  if (vi) document.getElementById('home').href = '../';
-  say('home', vi ? 'MyDeck là gì?' : 'What is MyDeck?');
+  if (vi) { document.getElementById('home').href = '../'; say('home', 'MyDeck là gì?'); }
+  const link = new URLSearchParams(location.hash.slice(1).replaceAll('+', '%2B'));
+  const mac = link.get('n'), whole = link.get('v') === '1' && mac && link.get('k') && link.get('c');
   if (!whole) {
     say('title', vi ? 'Kết nối với Mac' : 'Connect to your Mac');
     say('text', vi ? 'Mở MyDeck trên Mac để hiện mã QR, rồi quét mã bằng iPhone.' : 'Open MyDeck on your Mac to show the QR code, then scan it with your iPhone.');
@@ -43,11 +44,13 @@
   }
   say('title', vi ? 'Kết nối iPhone với Mac' : 'Connect iPhone to Mac');
   say('text', mac);
-  const open = document.getElementById('open');
+  const open = document.getElementById('open'), store = document.getElementById('store'), released = false;
   open.href = 'mydeck://pair?' + location.hash.slice(1);
   open.textContent = vi ? 'Mở MyDeck' : 'Open MyDeck';
   open.hidden = false;
-  say('note', vi ? 'Chưa cài MyDeck trên iPhone này? App sắp có trên App Store. Cài xong, quét lại mã trên Mac.' : 'MyDeck not on this iPhone yet? It is coming to the App Store. Once installed, scan the code on your Mac again.');
+  store.textContent = vi ? 'Tải trên App Store' : 'Get it on the App Store';
+  store.hidden = !released;
+  say('note', vi ? `Chưa cài MyDeck trên iPhone này?${released ? '' : ' App sắp có trên App Store.'} Cài xong, quét lại mã trên Mac.` : `MyDeck not on this iPhone yet?${released ? '' : ' It is coming to the App Store.'} Once installed, scan the code on your Mac again.`);
 })();
 </script>
 </body>

@@ -6,7 +6,11 @@ Pictures are the app's own screens (assets/vi, assets/en); assets/<lang>/film.mp
 # The Mac app is not in the Mac App Store: a release in this repo holds it, always under this name.
 MAC_APP = "https://github.com/Tuandiep98/MyDeckDocs/releases/latest/download/MyDeck-Mac.zip"
 
-MAC_VERSION, MAC_SIZE = "1.0", "4 MB"
+MAC_VERSION, MAC_SIZE = "1.0", "6 MB"
+
+# The iPhone app's page in the App Store. Set RELEASED once people can open it: every page then links to it.
+APP_STORE = "https://apps.apple.com/app/id6851833734"
+RELEASED = False
 
 DOWN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v11m0 0 4.6-4.6M12 14.5 7.4 9.9M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 4.6v14.800a1 1 0 0 0 1.5.86l12.200-7.400a1 1 0 0 0 0-1.72L8.500 3.740A1 1 0 0 0 7 4.6Z" fill="currentColor"/></svg>'
@@ -18,7 +22,7 @@ WORDS = {
         "h1": "Bàn phím thứ hai của bạn",
         "lead": "MyDeck biến iPhone thành bàn điều khiển cho Mac. Project, cửa sổ, nhạc phim và phím tắt chỉ còn một chạm.",
         "watch": "Xem phim",
-        "status": f"Phiên bản {MAC_VERSION} · {MAC_SIZE} · macOS 26 trở lên", "soon": "App iPhone sắp có trên App Store.", "on_phone": "Mở trang này trên Mac để tải.",
+        "status": f"Phiên bản {MAC_VERSION} · {MAC_SIZE} · macOS 26 trở lên", "soon": f'<a href="{APP_STORE}">Tải app iPhone trên App Store</a>' if RELEASED else "App iPhone sắp có trên App Store.", "on_phone": "Mở trang này trên Mac để tải.",
         "film": "Phim 30 giây: iPhone quét mã trên Mac để kết nối, rồi deck đổi theo việc đang làm trên Mac.",
         "sound_on": "Bật tiếng", "sound_off": "Tắt tiếng", "pause": "Tạm dừng", "play": "Phát",
         "decks_h": "Mở app nào, deck đổi theo", "decks_p": "Không cần tự đổi màn. MyDeck nhìn app đang mở trên Mac rồi đưa đúng deck lên iPhone.",
@@ -57,7 +61,7 @@ WORDS = {
         "shots": {"code": "Biến iPhone thành bàn điều khiển Mac", "lock": "Mở khoá Mac bằng Face ID", "movie": "Ngả lưng, cứ để iPhone lo", "night": "Code khuya, mắt vẫn dịu", "neutral": "Mọi app trong một chạm", "edit": "Sắp xếp theo ý bạn"},
         "apps": [("MyDeck", "trên iPhone", "Deck để bạn chạm. Chưa có Mac bên cạnh vẫn thử được deck mẫu.", "iOS 26 trở lên"), ("MyDeck Companion", "trên Mac", "Nằm trên thanh menu, làm những gì bạn chạm trên iPhone. Cũng hiện được deck trên một màn phụ.", "macOS 26 trở lên")],
         "apps_h": "Hai app, một bàn điều khiển",
-        "get": ("Sắp có trên App Store", "Tải cho Mac"), "get_note": "Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.",
+        "get": ("Tải trên App Store" if RELEASED else "Sắp có trên App Store", "Tải cho Mac"), "get_note": "Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.",
     },
     "en": {
         "title": "MyDeck: Turn your iPhone into a control deck for your Mac",
@@ -65,7 +69,7 @@ WORDS = {
         "h1": "Your second keyboard",
         "lead": "MyDeck turns your iPhone into a control deck for your Mac. Projects, windows, media and shortcuts are one tap away.",
         "watch": "Watch the film",
-        "status": f"Version {MAC_VERSION} · {MAC_SIZE} · macOS 26 or later", "soon": "The iPhone app is coming to the App Store.", "on_phone": "Open this page on your Mac to download.",
+        "status": f"Version {MAC_VERSION} · {MAC_SIZE} · macOS 26 or later", "soon": f'<a href="{APP_STORE}">Get the iPhone app on the App Store</a>' if RELEASED else "The iPhone app is coming to the App Store.", "on_phone": "Open this page on your Mac to download.",
         "film": "A 30-second film: the iPhone scans a code on the Mac to connect, then the deck follows what you do on the Mac.",
         "sound_on": "Sound on", "sound_off": "Sound off", "pause": "Pause", "play": "Play",
         "decks_h": "Your deck follows your apps", "decks_p": "No screens to switch. MyDeck sees which app is open on your Mac and brings up the right deck on your iPhone.",
@@ -104,7 +108,7 @@ WORDS = {
         "shots": {"code": "Turn your iPhone into a Mac control deck", "lock": "Unlock your Mac with Face ID", "movie": "Sit back and take control", "night": "Easy on the eyes after dark", "neutral": "Every app, one tap away", "edit": "Make it yours"},
         "apps": [("MyDeck", "on iPhone", "The deck you tap. No Mac nearby? Try the sample deck.", "iOS 26 or later"), ("MyDeck Companion", "on Mac", "Lives in the menu bar and does what you tap on the iPhone. It can show the deck on a second display too.", "macOS 26 or later")],
         "apps_h": "Two apps, one control deck",
-        "get": ("Coming to the App Store", "Download for Mac"), "get_note": "Open the download, then drag MyDeck to your Applications folder.",
+        "get": ("Get it on the App Store" if RELEASED else "Coming to the App Store", "Download for Mac"), "get_note": "Open the download, then drag MyDeck to your Applications folder.",
     },
 }
 
@@ -165,7 +169,7 @@ def page(lang: str, nav: dict) -> dict:
         about = "".join(f'<p class="s-{k}">{text}</p>' for k, _, text, _ in w["display"])
         shots = "".join(f'<li><img src="{a}shot-{k}.webp" alt="{alt}" width="{1080 if k in ("code", "movie") else 540}" height="1173" loading="lazy"></li>'
                         for k, alt in w["shots"].items())
-        gets = (f'<p class="get"><span class="soon">{w["get"][0]}</span></p>',
+        gets = (f'<p class="get"><a class="button big" href="{APP_STORE}">{w["get"][0]}</a></p>' if RELEASED else f'<p class="get"><span class="soon">{w["get"][0]}</span></p>',
                 f'<p class="get"><a class="button big" href="{MAC_APP}">{DOWN}{w["get"][1]}</a></p><p class="after"><strong class="on-phone">{w["on_phone"]}</strong>{w["get_note"]}</p>')
         apps = "".join(f'<section class="app"><h3>{name} <span>{where}</span></h3><p>{text}</p><p class="need">{need}</p>{get}</section>' for (name, where, text, need), get in zip(w["apps"], gets))
         steps = "".join(f"<li>{s}</li>" for s in w["connect"])
