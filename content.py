@@ -78,7 +78,15 @@ FAQ = {
         ("mac", "App Mac", [
             ("App đã mở mà không thấy cửa sổ nào", """
 <p>MyDeck nằm trên thanh menu, cạnh đồng hồ, không có biểu tượng trong Dock. Bấm biểu tượng lưới để xem trạng thái và mở <strong>Cài đặt…</strong></p>"""),
-            ("Chạm phím tắt trên iPhone nhưng Mac không làm gì", """
+            ("Hiện deck trên màn phụ", """
+<p>Hợp nhất với màn phụ nhỏ hoặc dài đặt cạnh bàn phím. Màn phụ phải được macOS nhận là một màn hình riêng, không phải phản chiếu.</p>
+<ol>
+<li>Bấm biểu tượng MyDeck trên thanh menu và bật <strong>Deck trên màn hình</strong>.</li>
+<li>Bấm nút ba chấm cạnh đó, chọn <strong>Phủ kín màn hình</strong>, rồi chọn màn phụ và cỡ nút.</li>
+</ol>
+<p>Chỉ có một màn hình thì dùng <strong>Cửa sổ nổi</strong>: kéo thanh nhỏ ở mép trên để dời, kéo cạnh để đổi cỡ. Đưa chuột vào thanh đó để thấy nút đóng. Nhấp chuột phải vào một nút là giữ nút đó.</p>
+<p>Rút màn hình phụ thì deck ẩn đi, cắm lại thì deck hiện ở chỗ cũ.</p>"""),
+            ("Bấm phím tắt trên deck nhưng Mac không làm gì", """
 <p>MyDeck cần quyền Trợ năng (Accessibility) để gửi phím và xếp cửa sổ. Mở <strong>Cài đặt › Quyền</strong> trong MyDeck, bấm <strong>Cấp quyền…</strong> rồi bật MyDeck trong Cài đặt hệ thống. Nếu đã bật mà vẫn không chạy, tắt đi rồi bật lại.</p>"""),
             ("Bật mở khoá Mac bằng Face ID", """
 <ol>
@@ -96,8 +104,9 @@ FAQ = {
 </ul>"""),
             ("Thanh độ sáng không đổi được màn hình ngoài", """
 <p>MyDeck chỉnh độ sáng thật qua giao thức DDC/CI. Một số màn hình, cổng HDMI hoặc bộ chuyển không hỗ trợ; khi đó MyDeck chỉ làm tối hình ảnh bằng phần mềm. Kiểm tra mục DDC/CI trong menu của màn hình.</p>"""),
-            ("Hiện mức dùng Claude Code và Codex", """
-<p>Mở <strong>Cài đặt › AI agent</strong>. Với Claude Code, bấm <strong>Kết nối</strong>. Codex được nhận tự động. Số liệu hiện ra sau câu trả lời tiếp theo của agent.</p>"""),
+            ("Hiện mức dùng AI agent", """
+<p>MyDeck Companion tự nhận Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode và nhiều agent khác có trên Mac. Mở <strong>Cài đặt › AI agent</strong> để xem những agent đã tìm thấy.</p>
+<p>Muốn hiện giới hạn của gói Claude Code, bấm <strong>Kết nối</strong> ở đó; số liệu hiện ra sau câu trả lời tiếp theo. Agent nào không cho biết giới hạn thì thẻ hiện số token đã dùng hôm nay và trong 7 ngày.</p>"""),
             ("Đưa deck về như lúc mới cài", """
 <p>Mở <strong>Cài đặt › Profiles</strong>, chọn <strong>Đặt lại…</strong> cho một profile, hoặc <strong>Đặt lại toàn bộ profile…</strong> Cách thứ hai xoá cả profile bạn tự tạo.</p>"""),
             ("Gỡ một iPhone, ví dụ khi bị mất máy", """
@@ -137,7 +146,15 @@ FAQ = {
         ("mac", "Mac app", [
             ("I opened the app but no window appears", """
 <p>MyDeck lives in the menu bar, near the clock, and has no Dock icon. Click the grid icon to see its status and to open <strong>Settings…</strong></p>"""),
-            ("I tap a shortcut on the iPhone and the Mac does nothing", """
+            ("Show the deck on a second display", """
+<p>This suits a small or long display next to your keyboard. macOS has to see it as a separate display, not a mirror of the main one.</p>
+<ol>
+<li>Click the MyDeck icon in the menu bar and turn on <strong>Deck on Screen</strong>.</li>
+<li>Click the button with three dots next to it, choose <strong>Fill Display</strong>, then choose the second display and the button size.</li>
+</ol>
+<p>With only one display, use <strong>Floating Window</strong>: drag the small bar at the top edge to move it, and drag an edge to resize it. Point at that bar to see the close button. Right-clicking a button holds it.</p>
+<p>Unplug the second display and the deck goes away; plug it back in and the deck returns to its place.</p>"""),
+            ("A shortcut on the deck does nothing on my Mac", """
 <p>MyDeck needs the Accessibility permission to send keys and arrange windows. In MyDeck, open <strong>Settings › Permissions</strong>, click <strong>Allow…</strong> and turn on MyDeck in System Settings. If it is already on, turn it off and on again.</p>"""),
             ("Set up unlocking your Mac with Face ID", """
 <ol>
@@ -155,8 +172,9 @@ FAQ = {
 </ul>"""),
             ("The brightness slider doesn't change my external display", """
 <p>MyDeck sets the real brightness through DDC/CI. Some displays, HDMI ports and adapters don't support it; MyDeck then only dims the picture in software. Check for a DDC/CI option in your display's own menu.</p>"""),
-            ("Show Claude Code and Codex usage", """
-<p>Open <strong>Settings › AI agent</strong>. For Claude Code, click <strong>Connect</strong>. Codex is detected by itself. The numbers appear after the agent's next answer.</p>"""),
+            ("Show AI agent usage", """
+<p>MyDeck Companion finds Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and many other agents on your Mac by itself. Open <strong>Settings › AI agent</strong> to see which ones it found.</p>
+<p>To show your Claude Code plan limits, click <strong>Connect</strong> there; the numbers appear after the next answer. For an agent that doesn't report limits, the card shows the tokens used today and over the last 7 days.</p>"""),
             ("Put the deck back to how it was", """
 <p>Open <strong>Settings › Profiles</strong> and choose <strong>Reset…</strong> for one profile, or <strong>Reset All Profiles…</strong> The second also deletes the profiles you made.</p>"""),
             ("Remove an iPhone, for example a lost one", """
@@ -234,7 +252,7 @@ PRIVACY = {
 <li><strong>Lịch sử copy:</strong> tối đa 200 đoạn chữ gần nhất, ghi lại khi MyDeck đang chạy và lưu dưới dạng tệp thường trên Mac. MyDeck bỏ qua nội dung mà app quản lý mật khẩu đánh dấu là bí mật. App nào không đánh dấu thì mật khẩu copy từ đó vẫn có thể bị lưu.</li>
 <li><strong>Mật khẩu đăng nhập Mac,</strong> chỉ khi bạn bật mở khoá. Mật khẩu nằm trong Keychain, chỉ dùng để gõ vào màn hình khoá và không bao giờ gửi sang iPhone.</li>
 <li><strong>Nhật ký mở khoá:</strong> 30 lần gần nhất, gồm giờ, tên iPhone và kết quả.</li>
-<li><strong>Mức dùng AI agent:</strong> nếu bạn dùng Claude Code hoặc Codex, MyDeck đọc tệp phiên và thông tin tài khoản của chúng trên Mac để hiện mức dùng và phân biệt các tài khoản. Dữ liệu này không rời khỏi hai máy của bạn.</li>
+<li><strong>Mức dùng AI agent:</strong> MyDeck đọc tệp phiên mà các AI agent tự lưu trên Mac, như Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode và những agent khác liệt kê trong <strong>Cài đặt › AI agent</strong>. Các tệp này có cả nội dung trò chuyện, nhưng MyDeck chỉ lấy số token, giới hạn, tên model, thư mục project và thời gian; nội dung trò chuyện không được lưu lại hay gửi đi. Với Claude Code và Codex, MyDeck đọc thêm thông tin tài khoản để phân biệt các tài khoản. Dữ liệu này không rời khỏi hai máy của bạn.</li>
 </ul>
 <p>Lần đầu mở, MyDeck tìm các project Git trong những thư mục code thường gặp để tạo deck ban đầu.</p>"""),
             ("internet", "Khi nào app Mac dùng Internet", """
@@ -305,7 +323,7 @@ PRIVACY = {
 <li><strong>Copy history:</strong> up to the last 200 pieces of text, recorded while MyDeck is running and kept as an ordinary file on your Mac. MyDeck skips anything a password manager marks as confidential. If an app doesn't mark it, a password copied from there can still be saved.</li>
 <li><strong>Your Mac login password,</strong> only if you turn on unlocking. It is kept in the Keychain, used only to type it on the lock screen, and never sent to the iPhone.</li>
 <li><strong>The unlock log:</strong> the last 30 attempts, with the time, the iPhone's name and the result.</li>
-<li><strong>AI agent usage:</strong> if you use Claude Code or Codex, MyDeck reads their session files and account details on your Mac to show usage and tell accounts apart. This does not leave your two devices.</li>
+<li><strong>AI agent usage:</strong> MyDeck reads the session files that AI agents keep on your Mac, such as Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and the others listed in <strong>Settings › AI agent</strong>. Those files also hold your conversations, but MyDeck takes only token counts, limits, the model's name, the project folder and times; it does not keep or send the conversations. For Claude Code and Codex it also reads account details, to tell accounts apart. This does not leave your two devices.</li>
 </ul>
 <p>The first time it opens, MyDeck looks for Git projects in common code folders to build your first deck.</p>"""),
             ("internet", "When the Mac app uses the internet", """

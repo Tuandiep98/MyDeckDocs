@@ -29,6 +29,13 @@ WORDS = {
             ("night", "Night Code", "Tông ấm cho mắt khi bạn code sau 22 giờ, kèm đồng hồ nhắc nghỉ.", "Deck Night Code trên iPhone, giống deck Code nhưng tông màu cam ấm."),
             ("neutral", "Neutral", "App, phím tắt, nhạc và lịch cho mọi lúc còn lại.", "Deck Neutral trên iPhone: các app, phím tắt, bài đang phát và lịch."),
         ],
+        "display_h": "Cho màn phụ nhỏ một việc để làm", "display_p": "Đặt một màn hình nhỏ cạnh bàn phím, MyDeck phủ kín nó bằng deck. Liếc sang là thấy nhạc đang phát, lịch, pin, CPU hay mức dùng AI, tuỳ việc bạn đang làm.",
+        "display_label": "Chọn cỡ màn phụ",
+        "display": [
+            ("small", "Màn nhỏ", "Nhỉnh hơn iPhone một chút, đủ chỗ cho cả deck.", "Một màn hình nhỏ cạnh MacBook, hiện deck Neutral: app, bài đang phát, pin và lịch."),
+            ("long", "Màn dài", "Một thanh ngang ngay dưới màn hình chính, các ô trải rộng theo chiều dài.", "Một màn hình dài và thấp đặt dưới màn hình chính, hiện deck Code: project, CPU, RAM, mức dùng AI và pin."),
+        ],
+        "display_more": "Không cần iPhone. Muốn bấm thì dùng chuột, app đang dùng vẫn ở trước. Không có màn phụ, deck thu thành cửa sổ nổi trong một góc.",
         "tiles_h": "Từng ô, chăm chút", "tiles_p": "Mỗi ô làm một việc và cho thấy ngay việc đó đang ra sao.",
         "tiles": {
             "player": ("Đang phát", "Bìa, tua và điều khiển nhạc phim đang mở trên Mac."),
@@ -48,7 +55,7 @@ WORDS = {
         "connect_alt": "MacBook hiện mã QR của MyDeck, iPhone bên cạnh đang quét mã đó.",
         "shots_h": "MyDeck, từng màn một", "shots_label": "Ảnh màn hình, cuộn ngang để xem thêm",
         "shots": {"code": "Biến iPhone thành bàn điều khiển Mac", "lock": "Mở khoá Mac bằng Face ID", "movie": "Ngả lưng, cứ để iPhone lo", "night": "Code khuya, mắt vẫn dịu", "neutral": "Mọi app trong một chạm", "edit": "Sắp xếp theo ý bạn"},
-        "apps": [("MyDeck", "trên iPhone", "Deck để bạn chạm. Chưa có Mac bên cạnh vẫn thử được deck mẫu.", "iOS 26 trở lên"), ("MyDeck Companion", "trên Mac", "Nằm trên thanh menu, làm trên Mac những gì bạn chạm trên iPhone.", "macOS 26 trở lên")],
+        "apps": [("MyDeck", "trên iPhone", "Deck để bạn chạm. Chưa có Mac bên cạnh vẫn thử được deck mẫu.", "iOS 26 trở lên"), ("MyDeck Companion", "trên Mac", "Nằm trên thanh menu, làm những gì bạn chạm trên iPhone. Cũng hiện được deck trên một màn phụ.", "macOS 26 trở lên")],
         "apps_h": "Hai app, một bàn điều khiển",
         "get": ("Sắp có trên App Store", "Tải cho Mac"), "get_note": "Mở file vừa tải, kéo MyDeck vào thư mục Ứng dụng.",
     },
@@ -69,6 +76,13 @@ WORDS = {
             ("night", "Night Code", "Warm tones for coding after 10 PM, with a timer that reminds you to rest.", "The Night Code deck on iPhone: like the Code deck, in warm orange tones."),
             ("neutral", "Neutral", "Apps, shortcuts, music and your calendar for everything else.", "The Neutral deck on iPhone: apps, shortcuts, the current song and the calendar."),
         ],
+        "display_h": "Give that little display a job", "display_p": "Put a small display next to your keyboard and MyDeck fills it with your deck. Glance over for the song, your calendar, batteries, CPU or AI usage, depending on what you are doing.",
+        "display_label": "Choose a display size",
+        "display": [
+            ("small", "Small display", "A little bigger than an iPhone, with room for the whole deck.", "A small display next to a MacBook, showing the Neutral deck: apps, the current song, batteries and the calendar."),
+            ("long", "Long display", "A low strip right under your main display, with the tiles spread along it.", "A long, low display under the main display, showing the Code deck: projects, CPU, RAM, AI usage and batteries."),
+        ],
+        "display_more": "No iPhone needed. Click it with your mouse and the app you are using stays in front. No second display? The deck fits in a floating window in a corner.",
         "tiles_h": "Every tile, made with care", "tiles_p": "Each one does a single job, and shows you how that job is going.",
         "tiles": {
             "player": ("Now playing", "Cover, seeking and controls for whatever plays on your Mac."),
@@ -88,7 +102,7 @@ WORDS = {
         "connect_alt": "A MacBook showing MyDeck’s QR code, and an iPhone next to it scanning the code.",
         "shots_h": "MyDeck, screen by screen", "shots_label": "Screenshots, scroll sideways for more",
         "shots": {"code": "Turn your iPhone into a Mac control deck", "lock": "Unlock your Mac with Face ID", "movie": "Sit back and take control", "night": "Easy on the eyes after dark", "neutral": "Every app, one tap away", "edit": "Make it yours"},
-        "apps": [("MyDeck", "on iPhone", "The deck you tap. No Mac nearby? Try the sample deck.", "iOS 26 or later"), ("MyDeck Companion", "on Mac", "Lives in the menu bar, and does on the Mac what you tap on the iPhone.", "macOS 26 or later")],
+        "apps": [("MyDeck", "on iPhone", "The deck you tap. No Mac nearby? Try the sample deck.", "iOS 26 or later"), ("MyDeck Companion", "on Mac", "Lives in the menu bar and does what you tap on the iPhone. It can show the deck on a second display too.", "macOS 26 or later")],
         "apps_h": "Two apps, one control deck",
         "get": ("Coming to the App Store", "Download for Mac"), "get_note": "Open the download, then drag MyDeck to your Applications folder.",
     },
@@ -145,6 +159,10 @@ def page(lang: str, nav: dict) -> dict:
                          for n, (k, name, _, _) in enumerate(w["decks"]))
         screens = "".join(f'<img class="s-{k}" src="{a}deck-{k}.webp" alt="{alt}" width="1520" height="700" loading="lazy">' for k, _, _, alt in w["decks"])
         notes = "".join(f'<p class="s-{k}">{text}</p>' for k, _, text, _ in w["decks"])
+        ways = "".join(f'<input type="radio" name="way" id="w-{k}"{" checked" if n == 0 else ""}><label for="w-{k}">{name}</label>'
+                       for n, (k, name, _, _) in enumerate(w["display"]))
+        scenes = "".join(f'<img class="s-{k}" src="{a}display-{k}.webp" alt="{alt}" width="2000" height="1033" loading="lazy">' for k, _, _, alt in w["display"])
+        about = "".join(f'<p class="s-{k}">{text}</p>' for k, _, text, _ in w["display"])
         shots = "".join(f'<li><img src="{a}shot-{k}.webp" alt="{alt}" width="{1080 if k in ("code", "movie") else 540}" height="1173" loading="lazy"></li>'
                         for k, alt in w["shots"].items())
         gets = (f'<p class="get"><span class="soon">{w["get"][0]}</span></p>',
@@ -169,6 +187,15 @@ def page(lang: str, nav: dict) -> dict:
   <fieldset><legend class="hide">{w['decks_label']}</legend>{radios}</fieldset>
   <div class="fit flat"><div class="phone">{screens}</div></div>
   <div class="notes">{notes}</div>
+</section>
+
+<section class="decks display" id="display">
+  <h2>{w['display_h']}</h2>
+  <p class="sub">{w['display_p']}</p>
+  <fieldset><legend class="hide">{w['display_label']}</legend>{ways}</fieldset>
+  <div class="scene">{scenes}</div>
+  <div class="notes">{about}</div>
+  <p class="sub more">{w['display_more']}</p>
 </section>
 
 <section class="tiles">
