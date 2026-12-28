@@ -44,7 +44,7 @@
   }
   say('title', vi ? 'Kết nối iPhone với Mac' : 'Connect iPhone to Mac');
   say('text', mac);
-  const open = document.getElementById('open'), store = document.getElementById('store'), released = false;
+  const open = document.getElementById('open'), store = document.getElementById('store'), released = true;
   open.href = 'mydeck://pair?' + location.hash.slice(1);
   open.textContent = vi ? 'Mở MyDeck' : 'Open MyDeck';
   open.hidden = false;

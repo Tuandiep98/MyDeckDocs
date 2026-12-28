@@ -10,7 +10,7 @@ MAC_VERSION, MAC_SIZE = "1.0", "6 MB"
 
 # The iPhone app's page in the App Store. Set RELEASED once people can open it: every page then links to it.
 APP_STORE = "https://apps.apple.com/app/id6851833734"
-RELEASED = False
+RELEASED = True
 
 DOWN = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 3.5v11m0 0 4.6-4.6M12 14.5 7.4 9.9M4.5 19.5h15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 PLAY = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path d="M7 4.6v14.800a1 1 0 0 0 1.5.86l12.200-7.400a1 1 0 0 0 0-1.72L8.500 3.740A1 1 0 0 0 7 4.6Z" fill="currentColor"/></svg>'
