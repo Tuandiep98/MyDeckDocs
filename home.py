@@ -113,8 +113,8 @@ WORDS = {
 }
 
 # Each tile's size in its picture, so the page does not move while pictures load.
-SIZE = {"player": (760, 939), "agent": (696, 356), "battery": (696, 287), "clips": (696, 471), "calendar": (696, 378), "terminal": (483, 359),
-        "volume": (613, 225), "brightness": (611, 225), "cpu": (483, 114), "ram": (483, 114), "ssd": (483, 114)}
+SIZE = {"player": (760, 1021), "agent": (696, 356), "battery": (696, 287), "clips": (696, 471), "calendar": (696, 378), "terminal": (483, 359),
+        "volume": (512, 124), "brightness": (510, 124), "cpu": (483, 114), "ram": (483, 114), "ssd": (483, 114)}
 
 # The film starts muted, as browsers want; it stays still for anyone who asked for less motion.
 SCRIPT = """<script>
