@@ -6,7 +6,7 @@ Pictures are the app's own screens (assets/vi, assets/en); assets/<lang>/film.mp
 # The Mac app is not in the Mac App Store: a release in this repo holds it, always under this name.
 MAC_APP = "https://github.com/Tuandiep98/MyDeckDocs/releases/latest/download/MyDeck-Mac.zip"
 
-MAC_VERSION, MAC_SIZE = "1.0", "6 MB"
+MAC_VERSION, MAC_SIZE = "1.1", "7 MB"
 
 # The iPhone app's page in the App Store. Set RELEASED once people can open it: every page then links to it.
 APP_STORE = "https://apps.apple.com/app/id6851833734"
