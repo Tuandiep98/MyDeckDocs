@@ -9,7 +9,7 @@ import home
 
 EMAIL = "tuandiep98usa@gmail.com"
 OPERATOR = "Tuấn Điệp"
-EFFECTIVE = {"vi": "26/12/2026", "en": "26 December 2026"}
+EFFECTIVE = {"vi": "29/12/2026", "en": "29 December 2026"}
 
 UI = {
     "vi": {
@@ -236,13 +236,14 @@ PRIVACY = {
 <p>Chính sách này áp dụng cho MyDeck trên iPhone, MyDeck Companion trên Mac và trang web này. Người phát triển: {OPERATOR}, <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>"""),
             ("link", "Giữa iPhone và Mac", """
 <p>Hai máy nói chuyện trực tiếp trong mạng của bạn, trên kết nối mã hoá (TLS 1.3). Lúc ghép nối, iPhone ghi nhớ khoá của Mac và từ chối máy nào có khoá khác.</p>
-<p><strong>iPhone gửi sang Mac:</strong> một mã thiết bị, tên iPhone, cỡ màn hình, ngôn ngữ, khoá công khai để Mac kiểm tra yêu cầu mở khoá, và những gì bạn chạm hoặc sửa trên deck.</p>
-<p><strong>Mac gửi sang iPhone</strong> nội dung deck cần hiện, tuỳ các ô bạn dùng: app đang mở, bài hát hoặc video đang phát, tên và thư mục project, những đoạn chữ vừa copy, sự kiện lịch sắp tới, mức dùng máy, pin của phụ kiện và mức dùng AI agent. iPhone chỉ hiện những nội dung này, không lưu lại.</p>"""),
+<p><strong>iPhone gửi sang Mac:</strong> một mã thiết bị, tên iPhone, cỡ màn hình, ngôn ngữ, khoá công khai để Mac kiểm tra yêu cầu mở khoá, iPhone có MyDeck Pro hay không, và những gì bạn chạm hoặc sửa trên deck.</p>
+<p><strong>Mac gửi sang iPhone</strong> nội dung deck cần hiện, tuỳ các ô bạn dùng: app đang mở, bài hát hoặc video đang phát và hình của nó, tên và thư mục project, những đoạn chữ vừa copy, sự kiện lịch sắp tới, mức dùng máy, pin của phụ kiện và mức dùng AI agent. iPhone chỉ hiện những nội dung này, không lưu lại.</p>"""),
             ("iphone", "App iPhone lưu gì", """
 <ul>
 <li>Mã ghép nối và khoá của Mac, trong Keychain của iPhone này.</li>
 <li>Khoá để xác nhận mở khoá Mac. Khoá này do Secure Enclave giữ, chỉ dùng được sau Face ID và không rời khỏi iPhone.</li>
 <li>Mã thiết bị, Mac đã chọn và cài đặt tiết kiệm pin.</li>
+<li>Bạn đã mua MyDeck Pro hay chưa, và kiểu hiện (đĩa than hoặc màn hình) bạn đổi bằng tay cho từng app hoặc trang web.</li>
 </ul>
 <p>Camera chỉ dùng để đọc mã QR; hình ảnh không được lưu hay gửi đi. Face ID do iOS xử lý, MyDeck chỉ biết kết quả đúng hay sai.</p>"""),
             ("mac", "App Mac lưu gì", """
@@ -253,12 +254,14 @@ PRIVACY = {
 <li><strong>Mật khẩu đăng nhập Mac,</strong> chỉ khi bạn bật mở khoá. Mật khẩu nằm trong Keychain, chỉ dùng để gõ vào màn hình khoá và không bao giờ gửi sang iPhone.</li>
 <li><strong>Nhật ký mở khoá:</strong> 30 lần gần nhất, gồm giờ, tên iPhone và kết quả.</li>
 <li><strong>Mức dùng AI agent:</strong> MyDeck đọc tệp phiên mà các AI agent tự lưu trên Mac, như Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode và những agent khác liệt kê trong <strong>Cài đặt › AI agent</strong>. Các tệp này có cả nội dung trò chuyện, nhưng MyDeck chỉ lấy số token, giới hạn, tên model, thư mục project và thời gian; nội dung trò chuyện không được lưu lại hay gửi đi. Với Claude Code và Codex, MyDeck đọc thêm thông tin tài khoản để phân biệt các tài khoản. Dữ liệu này không rời khỏi hai máy của bạn.</li>
+<li><strong>Báo khi AI agent cần bạn,</strong> chỉ khi bạn bật: MyDeck thêm một hook vào cài đặt của Claude Code hoặc Codex, có giữ bản sao lưu. Hook ghi loại sự kiện, mã phiên, thư mục project và app đang chạy agent vào <code>~/.deck/alerts</code>, không ghi câu hỏi hay câu trả lời. Các tệp cũ hơn một ngày được xoá vào lần hook chạy sau.</li>
 </ul>
 <p>Lần đầu mở, MyDeck tìm các project Git trong những thư mục code thường gặp để tạo deck ban đầu.</p>"""),
-            ("internet", "Khi nào app Mac dùng Internet", """
-<p>App iPhone không kết nối Internet. Nếu bạn quét mã QR bằng app Camera, trình duyệt mở một trang của trang web này để đưa bạn vào app; mã ghép nối nằm ở phần địa chỉ mà trình duyệt không gửi đi. App Mac chỉ kết nối trong các trường hợp sau, và không gửi gì cho tôi:</p>
+            ("internet", "Khi nào MyDeck dùng Internet", """
+<p>App iPhone chỉ dùng Internet để hiện giá, mua và khôi phục MyDeck Pro qua App Store của Apple. Nếu bạn quét mã QR bằng app Camera, trình duyệt mở một trang của trang web này để đưa bạn vào app; mã ghép nối nằm ở phần địa chỉ mà trình duyệt không gửi đi. App Mac chỉ kết nối trong các trường hợp sau, và không gửi gì cho tôi:</p>
 <ul>
-<li><strong>Biểu tượng trang web:</strong> khi trình duyệt đang phát nhạc hoặc video, MyDeck đọc tiêu đề và địa chỉ các tab ngay trên Mac để tìm trang đang phát, rồi tải biểu tượng từ chính trang đó. Như mọi lượt truy cập, trang đó thấy địa chỉ IP của bạn. MyDeck không gửi cho trang đó địa chỉ đầy đủ của tab hay danh sách tab.</li>
+<li><strong>Biểu tượng trang web:</strong> khi trình duyệt đang phát nhạc hoặc video, MyDeck đọc tiêu đề và địa chỉ các tab ngay trên Mac để tìm trang đang phát, rồi tải biểu tượng từ chính trang đó. Như mọi lượt truy cập, trang đó thấy địa chỉ IP của bạn. Khi tải biểu tượng, MyDeck không gửi cho trang đó địa chỉ đầy đủ của tab hay danh sách tab.</li>
+<li><strong>Video YouTube</strong> (từ phiên bản 1.1): khi một video YouTube đang phát trong trình duyệt và deck đang ở màn Movie hoặc Music, Mac tải trang công khai của chính video đó để biết đó là nhạc hay phim. Nếu bạn có hoặc đang thử MyDeck Pro, Mac tải thêm các ảnh xem trước của video để ánh sáng trên deck đổi theo cảnh. YouTube (Google) nhận mã của video và địa chỉ IP của bạn. MyDeck không gửi cookie, tài khoản YouTube hay thông tin nào khác về bạn, và không lưu các trang hay ảnh này vào ổ đĩa. Xem <a href="https://policies.google.com/privacy?hl=vi">chính sách của Google</a>.</li>
 <li><strong>Git:</strong> khi bạn chạm nút pull, push hoặc fetch, Mac kết nối tới máy chủ Git của project đó.</li>
 <li><strong>Ô bạn tự thêm:</strong> địa chỉ web, lệnh, phím tắt trong app Phím tắt và plugin kết nối tới nơi bạn đã chọn.</li>
 </ul>
@@ -279,7 +282,7 @@ PRIVACY = {
 <tr><td>Mac</td><td>Thông báo</td><td>Báo khi một iPhone vừa mở khoá Mac</td></tr>
 </tbody></table></div>"""),
             ("others", "Apple, email và trang web này", """
-<p>Apple xử lý việc tải app iPhone từ App Store theo chính sách của Apple. Nếu bạn cho phép chia sẻ dữ liệu phân tích với nhà phát triển trong Cài đặt của máy, Apple có thể gửi cho tôi báo cáo lỗi và số liệu sử dụng không nêu danh tính.</p>
+<p>Apple xử lý việc tải app iPhone và việc mua MyDeck Pro theo chính sách của Apple. Tôi không nhận tên, thông tin thanh toán hay tài khoản Apple của bạn; App Store chỉ cho tôi số liệu bán hàng tổng hợp. Nếu bạn cho phép chia sẻ dữ liệu phân tích với nhà phát triển trong Cài đặt của máy, Apple có thể gửi cho tôi báo cáo lỗi và số liệu sử dụng không nêu danh tính.</p>
 <p>Nếu bạn gửi email, tôi dùng địa chỉ và nội dung thư chỉ để trả lời và sửa lỗi. Bạn có thể yêu cầu xoá thư bất cứ lúc nào.</p>
 <p>Trang web này không dùng cookie hay công cụ phân tích. GitHub Pages lưu trữ trang và có thể ghi lại địa chỉ IP của người truy cập theo chính sách của GitHub. App Mac cũng được tải từ GitHub; tôi chỉ thấy tổng số lượt tải.</p>"""),
             ("delete", "Xoá dữ liệu", """
@@ -307,13 +310,14 @@ PRIVACY = {
 <p>This policy covers MyDeck on iPhone, MyDeck Companion on Mac, and this website. Developer: {OPERATOR}, <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>"""),
             ("link", "Between your iPhone and your Mac", """
 <p>The two devices talk directly on your own network, through an encrypted connection (TLS 1.3). When you pair, the iPhone remembers the Mac's key and refuses any device with a different one.</p>
-<p><strong>The iPhone sends the Mac:</strong> a device identifier, the iPhone's name, its screen size and language, a public key the Mac uses to check unlock requests, and what you tap or edit on the deck.</p>
-<p><strong>The Mac sends the iPhone</strong> what the deck has to show, depending on the tiles you use: the app in front, the song or video playing, project names and folders, text you recently copied, upcoming calendar events, system usage, accessory batteries, and AI agent usage. The iPhone only displays this and does not store it.</p>"""),
+<p><strong>The iPhone sends the Mac:</strong> a device identifier, the iPhone's name, its screen size and language, a public key the Mac uses to check unlock requests, whether the iPhone has MyDeck Pro, and what you tap or edit on the deck.</p>
+<p><strong>The Mac sends the iPhone</strong> what the deck has to show, depending on the tiles you use: the app in front, the song or video playing and its picture, project names and folders, text you recently copied, upcoming calendar events, system usage, accessory batteries, and AI agent usage. The iPhone only displays this and does not store it.</p>"""),
             ("iphone", "What the iPhone app stores", """
 <ul>
 <li>The pairing token and the Mac's key, in this iPhone's Keychain.</li>
 <li>The key that confirms unlocking your Mac. The Secure Enclave holds it, it works only after Face ID, and it never leaves the iPhone.</li>
 <li>The device identifier, the Mac you chose, and the battery saving setting.</li>
+<li>Whether you bought MyDeck Pro, and the look (record or screen) you picked by hand for an app or website.</li>
 </ul>
 <p>The camera is used only to read the QR code; images are not saved or sent. iOS handles Face ID, and MyDeck only learns whether it succeeded.</p>"""),
             ("mac", "What the Mac app stores", """
@@ -324,12 +328,14 @@ PRIVACY = {
 <li><strong>Your Mac login password,</strong> only if you turn on unlocking. It is kept in the Keychain, used only to type it on the lock screen, and never sent to the iPhone.</li>
 <li><strong>The unlock log:</strong> the last 30 attempts, with the time, the iPhone's name and the result.</li>
 <li><strong>AI agent usage:</strong> MyDeck reads the session files that AI agents keep on your Mac, such as Claude Code, Codex, Gemini CLI, Cursor, GitHub Copilot, OpenCode and the others listed in <strong>Settings › AI agent</strong>. Those files also hold your conversations, but MyDeck takes only token counts, limits, the model's name, the project folder and times; it does not keep or send the conversations. For Claude Code and Codex it also reads account details, to tell accounts apart. This does not leave your two devices.</li>
+<li><strong>Alerts when an AI agent needs you,</strong> only if you turn them on: MyDeck adds a hook to the settings of Claude Code or Codex and keeps a backup of them. The hook writes the kind of event, the session's identifier, the project folder and the app the agent runs in to <code>~/.deck/alerts</code>, never the question or the answer. Files older than a day are deleted the next time the hook runs.</li>
 </ul>
 <p>The first time it opens, MyDeck looks for Git projects in common code folders to build your first deck.</p>"""),
-            ("internet", "When the Mac app uses the internet", """
-<p>The iPhone app does not connect to the internet. If you scan the QR code with the Camera app, your browser opens a page of this website that takes you to the app; the pairing code is in the part of the address a browser does not send. The Mac app connects only in the cases below, and sends nothing to me:</p>
+            ("internet", "When MyDeck uses the internet", """
+<p>The iPhone app uses the internet only to show the price of MyDeck Pro, buy it and restore it, through Apple's App Store. If you scan the QR code with the Camera app, your browser opens a page of this website that takes you to the app; the pairing code is in the part of the address a browser does not send. The Mac app connects only in the cases below, and sends nothing to me:</p>
 <ul>
-<li><strong>Website icons:</strong> when a browser is playing music or video, MyDeck reads the titles and addresses of its tabs on your Mac to find the site that is playing, then downloads the icon from that site. As with any visit, the site sees your IP address. MyDeck does not send it the tab's full address or your list of tabs.</li>
+<li><strong>Website icons:</strong> when a browser is playing music or video, MyDeck reads the titles and addresses of its tabs on your Mac to find the site that is playing, then downloads the icon from that site. As with any visit, the site sees your IP address. When it downloads an icon, MyDeck does not send the site the tab's full address or your list of tabs.</li>
+<li><strong>YouTube videos</strong> (from version 1.1): when a YouTube video is playing in a browser and the deck is on the Movie or Music screen, your Mac downloads that video's public page to tell whether it is music or film. If you have MyDeck Pro or are trying it, your Mac also downloads the video's preview pictures, so the light on the deck follows the scenes. YouTube (Google) receives the video's identifier and your IP address. MyDeck sends no cookies, no YouTube account and nothing else about you, and does not save these pages or pictures to disk. See <a href="https://policies.google.com/privacy?hl=en">Google's policy</a>.</li>
 <li><strong>Git:</strong> when you tap pull, push or fetch, your Mac connects to that project's Git server.</li>
 <li><strong>Tiles you add:</strong> web addresses, commands, shortcuts from the Shortcuts app and plugins connect to wherever you chose.</li>
 </ul>
@@ -350,7 +356,7 @@ PRIVACY = {
 <tr><td>Mac</td><td>Notifications</td><td>Tell you when an iPhone has unlocked the Mac</td></tr>
 </tbody></table></div>"""),
             ("others", "Apple, email and this website", """
-<p>Apple handles App Store downloads under its own policy. If you allow sharing analytics with developers in your device's Settings, Apple may send me crash reports and usage figures that don't identify you.</p>
+<p>Apple handles App Store downloads and purchases of MyDeck Pro under its own policy. I don't receive your name, payment details or Apple Account; the App Store gives me only combined sales figures. If you allow sharing analytics with developers in your device's Settings, Apple may send me crash reports and usage figures that don't identify you.</p>
 <p>If you email me, I use your address and message only to answer you and fix problems. You can ask me to delete them at any time.</p>
 <p>This website uses no cookies and no analytics. GitHub Pages hosts it and may log visitors' IP addresses under GitHub's policy. The Mac app is downloaded from GitHub too; I only see the total number of downloads.</p>"""),
             ("delete", "Deleting your data", """
